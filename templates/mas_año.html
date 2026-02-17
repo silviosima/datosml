@@ -1,0 +1,186 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+
+<div class="row text-center align-items-center" id="area">
+    <div class="col-6">
+        <h3 id="cardt">Mas vendido en la último año</h3>
+    </div>
+    <div class="col-4">
+        <div class="dropdown">
+            <a class="btn btn-primary dropdown-toggle btn-sm" href="#"
+                role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Vendidos
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/mas_vendidos">Mas vendido en la Semana</a></li>
+                <li><a class="dropdown-item" href="/mas_vendidos_mes">Mas vendido en el Mes</a></li>
+                <li><a class="dropdown-item disabled" href="/mas_vendidos_año">Mas vendido en el año</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-2">
+        <button class="btn btn-primary btn-sm"
+            onclick="descargarTabla()">Exportar a Pdf
+        </button>
+    </div>
+</div>
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body"
+    style="height: 100%; overflow: auto;">
+    <!--  Tarjeta de Gráficos  -->
+    <div class="card-horizontal">
+        <div class="row text-center" style="align-content: center;">
+            <div class="col-2"> </div>
+            <div class="col-8">
+                <canvas id="mychart"></canvas>
+            </div>
+            <div class="col-2"></div>
+        </div>
+    </div>
+
+    <div class="card-horizontal"></div>
+
+    <div class="container-xxl mt-3 shadow-lg p-1 mb-3 bg-body" style="height: 75%; overflow: auto;">
+        <table class="table table-bordered table-striped" id="miTabla">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in datos %}
+            <tr>
+                <td>{{item['Producto']}}</td>
+                <td>{{item['Cantidad']}}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@latest/dist/Chart.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script type='text/javascript'>
+    //variables
+    const afecha = {{ producto | safe }};
+    const aprecio = {{ cantidad | safe }};
+    const datos_js = {{ datos | safe}};
+    var canta = afecha.length;
+
+    
+
+    function Colores(cantidad) {
+        var colores = [];
+        for (var i = 0; i < cantidad; i++) {
+            var r = Math.floor(Math.random() * 256);
+            var g = Math.floor(Math.random() * 256);
+            var b = Math.floor(Math.random() * 256);
+            colores.push("rgba(" + r + "," + g + "," + b + ",0.8)");
+        }
+        return colores;
+    }
+
+    // Crea una nueva instancia de Chart.js
+    var ctx = document.getElementById('mychart').getContext('2d');
+
+    var mychart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: afecha,
+            datasets: [{
+                label: 'Cantidad',
+                backgroundColor: Colores(canta),
+                //borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1,
+                data: aprecio,
+
+            },]
+        },
+        options: {
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        beginAtZero: true,
+                        fontColor: "blue" // Cambiar color de labels
+                    }
+                }],
+                xAxes: [{
+                    ticks: {
+                        beginAtZero: true,
+                        fontColor: "blue" // Cambiar color de labels
+                    }
+                }]
+            },
+
+            title: {
+                display: true,
+                //text: 'Ventas {{texto_menu}}',
+                color: '#195',
+            }
+            
+        }
+    });
+
+    function descargarTabla() {
+    var doc = new jsPDF('p', 'pt', 'letter');  
+    var htmlstring = '';  
+    var tempVarToCheckPageHeight = 0;  
+    var pageHeight = 0;
+    var canvas = document.getElementById('mychart');
+    var imagenb64 = canvas.toDataURL('image/png');
+    pageHeight = doc.internal.pageSize.height;  
+    specialElementHandlers = {  
+        // element with id of "bypass" - jQuery style selector  
+        '#bypassme': function(element, renderer) {  
+            // true = "handled elsewhere, bypass text extraction"  
+            return true  
+        }  
+    };  
+    margins = {  
+        top: 150,  
+        bottom: 60,  
+        left: 40,  
+        right: 40,  
+        width: 600  
+    };  
+    var y = 20;  
+    doc.setLineWidth(1);
+    //doc.setFontSize(20);
+    const docWidth = doc.internal.pageSize.getWidth();
+    const docHeight = doc.internal.pageSize.getHeight();
+    doc.setTextColor(36,102,177);
+    doc.text(docWidth / 2, y = y + 30, "Mas Vendidos en la Último año",{ align: "center" });
+    doc.line(0, 60, docWidth, 60);
+    doc.addImage(imagenb64, "PNG", 90, 50, 450, 250);
+    doc.autoTable({  
+        html: '#miTabla', 
+        startY: 345,
+        margin: 145,
+        theme: 'grid',  
+        columnStyles: {  
+            0: {  
+                cellWidth: 250,  
+            },  
+            1: {  
+                cellWidth: 100,  
+            },  
+           
+        },  
+        styles: {  
+            minCellHeight: 40  
+        }  
+    })  
+    doc.save('Mas Vendidos en la Último año');  
+}  
+
+</script>
+
+{% endblock javascripts %}

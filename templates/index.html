@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" >
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+  <link rel="icon" href="{{url_for('static', filename='img/datos.ico')}}">
+  <title>Datos-ML</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Lato&family=Signika+Negative&display=swap');
+</style>
+</head>
+
+<body>
+  <header id="header">
+    <div class="logo-section">
+      <img id="header-img" class="site-logo" src="{{url_for('static', filename='img/datos1.svg')}}" alt="logo">
+    </div>
+    <nav id="nav-bar" class="navigation-bar">
+        <a class="nav-link" href="#designs">Servicios</a>
+        ><a class="nav-link" href="#story">Nosotros</a>
+        <a class="nav-link" href="#contact">Contacto</a>
+        <a class="nav-link" href="https://auth.mercadolibre.com.ar/authorization?response_type=code&client_id=8577508899565354&redirect_uri=https://datosml.pythonanywhere.com/panel.html">Probar Gratis</a>
+        <a class="nav-link" href="{{url_for('login')}}">Login</a>
+      <div class="animation start-home"></div>
+    </nav>
+  </header>
+  
+  <main>
+    <div class="container">
+      <section id="norm" class="cover-sect">
+        <div class="title-text">
+          <h1>Datos </h1>
+          <p>La herramienta para aumentar tus ventas!</p>
+          <br>
+          <p>El poder de los datos con nuestra plataforma te permite maximizar tus ingresos y la toma decisiones inteligentes.
+          </p>
+          <br>
+          <p>Descubre la diferencia que hacen los datos, toma decisiones basadas en información precisa y logra un mayor éxito en tus ventas en Mercado Libre Argentina.
+          </p>
+          <br>
+          <p>No te mostramos ni hacemos lo que podés hacer desde Mercado Libre, solo te damos información para tomar deciciones.</p>
+        </div>
+        <div class="box-feature">
+          <img class="cover-image" src="{{url_for('static', filename='img/01.webp')}}" alt="01"/>
+        </div>
+      </section>
+      
+      <!--       ........ -->
+      <section id="story" class="story-sect">
+        <div class="section-text">
+          <h2>Sobre Nosotros</h2>
+          <p>Datos es una empresa de análisis de información, que se especializa en proporcionar datos sobre ventas en Mercado Libre.</p>
+          <br>
+          <p>Nuestro objetivo es ayudar a nuestros clientes a tomar decisiones  basadas en datos precisos y confiables.</p>
+          <br>
+          <p>La herramienta definitiva para el éxito, optimiza tus ventas, identifica oportunidades y hace crecer tu Negocio</p>
+          <br>
+          <p>Ofrecemos tablas, gráficos, exportación de datos y toda la información que necesita para la toma de decisiones</p>
+        </div>
+        <div class="box-feature">
+          <img src="{{url_for('static', filename='img/02.png')}}" />
+        </div>
+      </section>
+      
+      <!--       ........ -->
+      <section id="designs" class="samples">
+        <div class="section-text">
+          <h2>Nuestros Servicios</h2>
+          <p>Te ayudan a tomar las mejores decisiones para vender Mejor</p>
+        </div>
+        <div class="featured">
+          <div class="cont">
+            <figure>
+              <img src="{{url_for('static', filename='img/03.jpg')}}">
+                <p>Optimiza tus ventas con la herramienta que te brinda información detallada y atractiva sobre tus ventas, visitas y más
+                </p>
+            </figure>
+          </div>
+          
+          <div class="cont">
+            <figure>
+              <img src="{{url_for('static', filename='img/04.jpg')}}">
+                <p>Mejora tu estrategia de ventas con estadísticas claras y gráficos impactantes para impulsar tu éxito.</p>
+            </figure>
+          </div>
+          
+          <div class="cont">
+            <figure>
+              <img src="{{url_for('static', filename='img/05.jpg')}}">
+                <p>No pierdas más tiempo buscando información dispersa, obtén una visión completa de tus ventas en un solo lugar</p>
+            </figure>
+          </div>
+        </div>
+      </section>
+      
+      
+      <!--   Contacto ........ -->
+      <section id="contact" class="contact-section">
+        <div class="section-text">
+          <h2>Contacto</h2>
+          <p>Envianos tus dudas, consultas o sugerencias <br><br>Nos cantactaremos en breve para orientarte o resolver tus dudas sobre nuestros servicios <br> <br> si prefieres que te llame un operador, solo deja tu número telefonico en mensaje.</p>
+        </div>
+        <div class="contact-info">
+          <div class="form-box">
+            <form id="form" class="contact-form" method="POST" action="{{ url_for('contacto') }}">
+              <label for="nombre" class="form-entry">Nombre <br>
+                <input name="nombre" id="name" type="text" class="txt-box" placeholder="&nbsp&nbsp;Nombre" required><br>
+              </label>
+              <label for="email" class="form-entry">Email <br>
+                <input name="email" id="email" type="email" class="txt-box" placeholder="&nbsp&nbsp;Email" required><br>
+              </label>
+              <label for="mensaje" class="form-entry">Mensaje<br>
+                <textarea name="mensaje" id="message" type="textarea" class="txt-box" placeholder="&nbsp;Opcional"></textarea><br>
+              </label><br>
+              <input class="btn" id="submit" type="submit" value="Enviar">
+            </form>
+          </div>
+        </div>
+      
+      </section>
+    </div>
+  
+  </main>
+  <footer class="footer-section">
+    <div class="footer-info">
+      <ul style="list-style:none;">
+        <li><a class="nav-link" href="{{url_for('precios')}}"><span>Precios</span> </a></li>
+        <li><a class="nav-link" href="#"><span>Termimos y Condiciones</span> </a></li>
+        <li><a class="nav-link" href="#"><span>Políticas de Privacidad</span> </a></li>
+      </ul>
+    </div>
+    <span class="personal-info">Copyright 2023</span>
+    <span>Creado por SIMA</span>
+  </footer>
+  
+</body>
+  
+</html>

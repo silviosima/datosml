@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+<br>
+        <br>
+        <br>
+        <br>
+        <div class="d-flex justify-content-center">
+            <h3 style="color: rgb(255, 255, 255);">Tenemos que pedir su permiso en Mercado Libre</h3>
+        </div>
+        <br>
+        <div class="d-flex justify-content-center">
+            <h3 style="color: rgb(255, 255, 255);">Redirigiendo......</h3>
+        </div>
+        <div class="modal-body-primary">
+            <div class="d-flex justify-content-center">
+                <div class="loader"> Datos
+                    <span></span>
+                </div>
+            </div>
+            
+        </div>
+        
+        <script>
+            setTimeout(function() {
+            window.location.href = "https://auth.mercadolibre.com.ar/authorization?response_type=code&client_id=8577508899565354&redirect_uri=https://datosml.pythonanywhere.com/panel.html";
+            }, 3000);
+
+        </script>
+
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="row text-center align-items-center" id="area">
+  <div class="col-12"> <h2 id="cardt">Competencia</h2> </div>
+</div>
+
+<div class="row text-center align-items-center" id="area">
+  <div class="col-3"> <h6 id="cardt">Competidor: {{ seller['nickname'] }}</h6>
+  </div>
+  <div class="col-3">
+    <div class="dropdown" style="padding: 5px;">
+      <a class="btn btn-primary dropdown-toggle btn-sm" href="#" role="button"
+        data-bs-toggle="dropdown" aria-expanded="false">
+        Competidor
+      </a>
+      {% if texto_menu == "uno"%}
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item disabled" href="/competencia">{{ nick1 }}</a></li>
+        <li><a class="dropdown-item" href="/competencia1">{{nick2}}</a></li>
+        <li><a class="dropdown-item" href="/competencia2">{{nick3}}</a></li>
+      </ul>
+      {% endif %}
+      {% if texto_menu == "dos"%}
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item " href="/competencia">{{nick1}}</a></li>
+        <li><a class="dropdown-item disabled" href="/competencia1">{{nick2}}</a></li>
+        <li><a class="dropdown-item" href="/competencia2">{{nick3}}</a></li>
+      </ul>
+      {% endif %}
+      {% if texto_menu == "tres"%}
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item " href="/competencia">{{nick1}}</a></li>
+        <li><a class="dropdown-item " href="/competencia1">{{nick2}}</a></li>
+        <li><a class="dropdown-item disabled" href="/competencia2">{{nick3}}</a></li>
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+  {% if largo != 3 %}
+  <div class="col-3">
+    <a class="btn btn-primary btn-sm" href="/competencia_nick">Agregar</a>
+  </div>
+  {% endif %}
+  <div class="col-3">
+    <form method="POST" action="/eliminar">
+      {% if texto_menu == "uno"%}
+      <input type="hidden" name="elemento_a_borrar" value="{{ nick1 }}">
+      {% endif %}
+      {% if texto_menu == "dos"%}
+      <input type="hidden" name="elemento_a_borrar" value="{{ nick2 }}">
+      {% endif %}
+      {% if texto_menu == "tres"%}
+      <input type="hidden" name="elemento_a_borrar" value="{{ nick3 }}">
+      {% endif %}
+      <button class="btn btn-primary btn-sm" type="submit">Eliminar</button>
+    </form>
+  </div>
+</div>
+
+<div style="height: 5px;"> </div>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="alert">
+  <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+  {% for message in messages %}
+  {{ message }}
+  {% endfor %}
+</div>
+<div style="height: 5px;"> </div>
+{% endif %}
+{% endwith %}
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body" style="height: 75%; overflow: auto;">
+  <div class="row" style="height: 23%; border-radius: 5px;" id="area">
+    <div class="col-4">
+      <p>
+        <b>Competidor: {{ seller['nickname'] }}</b> <br>
+        <b>Vendedor desde hace:</b> {{ fecha }} años <br>
+        <b>Reputación:</b> {{ reputacion }} <br>
+        <b>Publicaciones:</b> {{ public }} <br>
+        <a href="{{ seller['permalink'] }}" target="_blank">Link a Datos</a>
+      </p>
+    </div>
+    <div class="col-4">
+      <p> <b>Transacciones del Año</b> <br>
+        <b>Ventas:</b> {{ seller['seller_reputation']['transactions']['total']
+        }}
+        <br>
+        <b>Completadas:</b> {{ seller['seller_reputation']['transactions']['completed']
+        }} <br>
+        <b>Canceladas:</b> {{ seller['seller_reputation']['transactions']['canceled']
+        }}
+      </p>
+    </div>
+
+    <div class="col-4">
+      <p>
+        <b>En los últimos 60 días </b><br>
+        <b>Ventas completadas:</b> {{ seller['seller_reputation']['metrics']['sales']['completed']
+        }} <br>
+        <b>Reclamos:</b> {{ seller['seller_reputation']['metrics']['claims']['value']
+        }} <br>
+        <b>Entregas Atrazadas:</b> {{ seller['seller_reputation']['metrics']['delayed_handling_time']['value']
+        }} <br>
+        <b>Ventas Canceladas:</b> {{ seller['seller_reputation']['metrics']['cancellations']['value']
+        }}
+      </p>
+    </div>
+  </div>
+
+  <div style="height: 30px;"> </div>
+
+  <!-- iteracion de los resultados -->
+  {% for item in competidor1 %}
+  <div class="card-horizontal" style="background-color: white;">
+    <div class="container">
+      <div class="row">
+        <div class="col-2 align-self-center">
+          <div class="card-image">
+            <img src="{{item['thumbnail']}}" alt>
+          </div>
+        </div>
+
+        <div class="col-8 align-self-center">
+          <div class="card-content">
+            <p><b>{{item['title']}}</b></p>
+            <p class="price">Precio $ {{item['price']}}</p>
+            <p>Disponibles: + de {{item['available_quantity']}}</p>
+          </div>
+        </div>
+
+        <div class="col-2 text-center">
+          <div class="card-content align-items-center">
+            <br>
+            <a class="a-link" href="{{item['permalink']}}" target="_blank">Publicación</a>
+            <br>
+            <form id="myform{{item['id']}}" method="POST" action="/comparar">
+              <input type="hidden" name="compet"
+                value="{{ seller['nickname'] }}">
+              <input type="hidden" name="titulo" value="{{ item['title']}}">
+              <input type="hidden" name="foto" value="{{item['thumbnail']}}">
+              <input type="hidden" name="precio" value="{{item['price']}}">
+              <input type="hidden" name="vendidas"
+                value="{{item['sold_quantity']}}">
+              <a class="a-link" href="#"
+                onclick="document.getElementById('myform{{item['id']}}').submit()">Comparar</a>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="height: 15px;"> </div>
+  {% endfor %}
+  <!-- Fin iteracion de los resultados-->
+</div>
+{% endblock %}
+
+{% block javascripts %}
+
+{% endblock javascripts %}

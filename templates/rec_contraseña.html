@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row align-items-center">
+  <div class="col-md-6 area1 mx-auto">
+    <div class="card shadow">
+
+      <article class="card-body mw-100 mx-auto" >
+        <h4 class="card-title mb-4 mt-1 text-center">Nueva Contraseña</h4>
+          {% if error %}
+		        <p style="color: red;">{{ error }}</p>
+	        {% endif %}
+        <hr>
+          <form method="POST" action="{{ url_for('cambio_contraseña') }}" style="justify-content: center;">
+            <div class="form-group">
+              <input name="password" class="form-control" placeholder="Nueva Password"
+                type="password">
+            </div>
+            <br>
+            <div class="form-group">
+              <input name="password1" class="form-control" placeholder="Repetir Password"
+                type="password">
+            </div>
+            <br>
+            <div class="col-md-12 text-center">
+              <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+            </div>
+
+          </form>
+        </article>
+      </div>
+    </div>
+  </div>
+  {% endblock %}

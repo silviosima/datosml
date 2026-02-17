@@ -1,0 +1,201 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+
+<div class="row text-center align-items-center" id="area">
+    <div class="col-6">
+        <h3 id="cardt">Ventas por Provincias</h3>
+    </div>
+    <div class="col-4">
+        <div class="dropdown">
+            <a class="btn btn-primary dropdown-toggle btn-sm" href="#"
+                role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Ventas
+            </a>
+            {% if texto_menu == "ventas" %}
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/ventas">Ventas por Precio</a></li>
+                <li><a class="dropdown-item" href="/ventas_cant">Ventas por Cantidad</a></li>
+                <li><a class="dropdown-item" href="/por_enviar">Ventas por
+                        Enviar</a></li>
+                <li><a class="dropdown-item " href="/en_transito">Ventas en
+                        Tránsito</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="/categorias">Ventas por
+                        Categorías</a></li>
+                <li><a class="dropdown-item disabled" href="/provincias">Ventas por
+                        Provincias</a></li>
+            </ul>
+            {% endif %}
+            {% if texto_menu == "enviar" %}
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/ventas">Ventas</a></li>
+                <li><a class="dropdown-item disabled" href="/por_enviar">Ventas
+                        por Enviar</a></li>
+                <li><a class="dropdown-item" href="/en_transito">Ventas en
+                        Tránsito</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="/categorias">Ventas por
+                        Categorías</a></li>
+                <li><a class="dropdown-item" href="/provincias">Ventas por
+                        Provincias</a></li>
+            </ul>
+            {% endif %}
+            {% if texto_menu == "transito" %}
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/ventas">Ventas</a></li>
+                <li><a class="dropdown-item" href="/por_enviar">Ventas por
+                        Enviar</a></li>
+                <li><a class="dropdown-item disabled" href="/en_transito">Ventas
+                        en Tránsito</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="/categorias">Ventas por
+                        Categorías</a></li>
+                <li><a class="dropdown-item" href="/provincias">Ventas por
+                        Provincias</a></li>
+            </ul>
+            {% endif %}
+            {% if texto_menu == "categorias" %}
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/ventas">Ventas</a></li>
+                <li><a class="dropdown-item" href="/por_enviar">Ventas por
+                        Enviar</a></li>
+                <li><a class="dropdown-item " href="/en_transito">Ventas en
+                        Tránsito</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item disabled" href="/categorias">Ventas
+                        por Categoríass</a></li>
+                <li><a class="dropdown-item" href="/provincias">Ventas por
+                        Provincias</a></li>
+            </ul>
+            {% endif %}
+            {% if texto_menu == "provincias" %}
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/ventas">Ventas</a></li>
+                <li><a class="dropdown-item" href="/por_enviar">Ventas por
+                        Enviar</a></li>
+                <li><a class="dropdown-item " href="/en_transito">Ventas en
+                        Tránsito</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="/categorias">Ventas por
+                        Categorías</a></li>
+                <li><a class="dropdown-item disabled" href="/provincias">Ventas
+                        por Provincias</a></li>
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-2">
+        <button class="btn btn-primary btn-sm"
+            onclick="descargarimagen()">Exportar
+            a Imagen</button>
+    </div>
+</div>
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body"
+    style="height: 85%; overflow: auto;">
+    <!--  Tarjeta de Gráficos  -->
+    <div class="custom-container">
+        <div class="card-grafico">
+            <div class="row text-center" style="align-content: center;">
+                <div class="col-12">
+                    <canvas class="card-grafico" id="mychart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@latest/dist/Chart.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+
+<script type='text/javascript'>
+    
+    //variables
+    const aprov = {{ aprov | safe }};
+    const aprecio = {{ aprecio | safe }};
+    const acant = {{ aprov | safe }};
+    const aprecioFormateado = aprecio.map((precio) => precio.toFixed(2));
+    var canta = aprov.length;
+
+    function Colores(cantidad) {
+        var colores = [];
+        for (var i = 0; i < cantidad; i++) {
+            var r = Math.floor(Math.random() * 256);
+            var g = Math.floor(Math.random() * 256);
+            var b = Math.floor(Math.random() * 256);
+            colores.push("rgba(" + r + "," + g + "," + b + ",0.8)");
+        }
+        return colores;
+    }
+
+    // Crea una nueva instancia de Chart.js
+    var ctx = document.getElementById('mychart').getContext('2d');
+
+    var mychart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: aprov,
+            datasets: [{
+                label: '',
+                data: aprecioFormateado,
+                minBarLength: 80,
+                barThickness: 50,
+                backgroundColor: Colores(canta),
+                borderWidth: 1,
+            },
+            ],
+        },
+        options: {
+        tooltips: {
+            callbacks: {
+                label: function (tooltipItem, data) {
+                    var datasetLabel = data.labels[tooltipItem.index] || '';
+                    var value = data.datasets[tooltipItem.datasetIndex].data[tooltipItem.index];
+                    return datasetLabel + ': $' + value; // Agrega el nombre y el símbolo '$'
+                },
+            },
+        },
+    },
+        
+    });
+
+    function descargarimagen() {
+            var zip = new JSZip();
+
+            // Guardar el primer gráfico
+            var div1 = document.getElementById('mychart');
+            var canvas1 = document.createElement('canvas');
+            canvas1.width = div1.offsetWidth;
+            canvas1.height = div1.offsetHeight;
+            var context1 = canvas1.getContext('2d');
+            context1.drawImage(div1, 0, 0);
+            var imageDataURI1 = canvas1.toDataURL();
+            zip.file('grafico1.png', imageDataURI1.substr(imageDataURI1.indexOf(',') + 1), { base64: true });
+
+            // Generar y descargar el archivo ZIP
+            zip.generateAsync({ type: 'blob' })
+                .then(function(content) {
+                    var link = document.createElement('a');
+                    link.href = URL.createObjectURL(content);
+                    link.download = 'grafico ventas por Provincias.zip';
+                    link.click();
+                });
+        }
+
+</script>
+
+{% endblock javascripts %}

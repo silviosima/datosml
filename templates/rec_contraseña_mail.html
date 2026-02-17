@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row align-items-center">
+  <div class="col-md-6 area1 mx-auto">
+    <div class="card shadow">
+      <article class="card-body mw-100 mx-auto text-center">
+        <h4 class="card-title mb-4 mt-1 text-center">Recuperar Contraseña</h4>
+        {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        {% endif %}
+        <hr>
+        <form method="POST" action='/rec_email' style="justify-content: center;">
+          <div class="form-group">
+            <input name="username" class="form-control" placeholder="Email"
+              type="email" autofocus>
+          </div>
+          <br>
+          <div class="col-md-12 text-center">
+            <button class="btn btn-primary btn-sm" type="submit" class="btn btn-primary btn-block">Enviar</button>
+          </div>
+        </form>
+      </article>
+    </div>
+  </div>
+</div>
+{% endblock %}

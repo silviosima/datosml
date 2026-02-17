@@ -1,0 +1,3 @@
+en panel
+Usuario.us_nick = cli1['nickname']
+

@@ -1,0 +1,54 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+
+<div class="row  text-center" id="area">
+    <div class="col"> <h2 id="cardt"> darse de Baja en Datos </h2> </div>
+</div>
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body"
+    style="height: 85%; overflow: auto;">
+    <div class="card shadow mb-3 text-bg-light mb-3">
+        <div class="row g-0">
+            <div
+                class="col-md-4 d-flex justify-content-right align-items-center ">
+                <img src="{{ logo }}" id="logo_user1" alt="...">
+            </div>
+            <div class="col-md-4">
+                <div class="card-body">
+                    <h6 class="card-title">{{ nombre }}</h6>
+                    <h6 class="card-text">Id de Usuario: {{id}}</h6>
+                    <h6 class="card-text">Activo en Datos desde: {{fecha}}</h6>
+                </div>
+            </div>
+            <div class="col-md-4">
+            </div>
+        </div>
+    </div>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="alert text-center">
+        <span class="closebtn"
+            onclick="this.parentElement.style.display='none';">&times;</span>
+        {% for message in messages %}
+        {{ message }}
+        {% endfor %}
+    </div>
+    <div style="height: 5px;"> </div>
+    {% endif %}
+    {% endwith %}
+
+    <div style="height: 20px;"> </div>
+    <div class="row text-center justify-content-around align-items-center">
+        <div class="col-4"></div>
+        <div class="col-2 align-self-center">
+            <a class="a-link" href="/confirmar_baja">Baja</a>
+        </div>
+        <div class="col-2 align-self-center">
+            <a class="a-link" href="javascript:history.back()"> Volver</a>
+        </div>
+        <div class="col-4"></div>
+    </div>
+    
+</div>
+{% endblock %}

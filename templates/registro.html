@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row align-items-center">
+  <div class="col-md-6 area1 mx-auto">
+    <div class="card shadow">
+      <article class="card-body mw-100 mx-auto">
+        <h4 class="card-title mb-4 mt-1 text-center">Registro</h4>
+        {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        {% if mensaje %}
+
+        <div class="window-notice" id="window-notice">
+          <div class="content">
+            <div class="content-text" style="text-align: center;">Ahora debes
+              registrarte en nuestra web por favor.
+            </div>
+            <div class="content-buttons"><a href="#" id="close-button">Aceptar</a></div>
+          </div>
+        </div>
+
+        {% endif %}
+
+        <hr>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="alert alert-warning">
+          {{ messages[0]}}. Go to <a href>login</a>
+        </div>
+        {% endif %}
+        {% endwith %}
+        <form method="POST" action="{{ url_for('registro') }}">
+          <div class="form-group">
+            <input name="username" class="form-control" placeholder="Email"
+              type="email" autofocus>
+          </div>
+          <br>
+          <div class="form-group">
+            <input name="password" class="form-control" placeholder="Password"
+              type="password">
+          </div>
+          <br>
+          <div class=" text-center d-flex flex-row text-center mx-auto h-30">
+            <button type="submit" class="btn btn-primary btn-block">Registrarme</button>
+            <div class="container p-3">
+            </div>
+            <a class="small" href="{{ url_for('login') }}" style="text-decoration: none;">Login</a>
+          </div>
+        </form>
+      </article>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+ <html>
+  <head>
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+  </head>
+  <body>
+    <div id="statusScreenBrick_container"></div>
+    <script>
+      const settings = {
+        customization: {
+            backUrls: {
+                'error': 'https://silviomacc.pythonanywhere.com/usuario',
+                'return': 'https://silviomacc.pythonanywhere.com/usuario'
+            }
+        }
+      };
+        const mp = new MercadoPago('TEST-e85d8a85-018e-47a9-80fe-1a19a32ce5bb', { // Add your public key credential
+        locale: 'es-AR'
+        });
+        const bricksBuilder = mp.bricks();
+        const renderStatusScreenBrick = async (bricksBuilder) => {
+          const settings = {
+            initialization: {
+              paymentId: {{id}}, // Payment identifier, from which the status will be checked
+            },
+            customization: {
+              visual: {
+                hideStatusDetails: true,
+                hideTransactionDate: true,
+                style: {
+                  theme: 'default', // 'default' | 'dark' | 'bootstrap' | 'flat'
+                }
+              },
+              backUrls: {
+                'error': '<http://<your domain>/error>',
+                'return': '<http://<your domain>/homepage>'
+              }
+            },
+            callbacks: {
+              onReady: () => {
+                // Callback called when Brick is ready
+              },
+              onError: (error) => {
+                // Callback called for all Brick error cases
+              },
+            },
+          };
+          window.statusScreenBrickController = await bricksBuilder.create('statusScreen', 'statusScreenBrick_container', settings);
+        };
+        renderStatusScreenBrick(bricksBuilder);
+      </script>
+  </body>
+</html>

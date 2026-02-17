@@ -1,0 +1,44 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="row text-center align-items-center" id="area">
+  <div class="col-12"> <h2 id="cardt">Competencia</h2> </div>
+</div>
+
+<div style="height: 20px;"> </div>
+
+<div class="section-text text center">
+  <p>Insertar el Nickname de un Competidor</p>
+</div>
+<div style="height: 10px;"> </div>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="alert">
+  <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+  {% for message in messages %}
+      {{ message }}
+    {% endfor %}
+</div>
+<div style="height: 5px;"> </div>
+{% endif %}
+{% endwith %}
+
+<div class="contact-info text-center">
+  <div class="form-box">
+    <form id="form" class="contact-form" method="POST"
+      action="{{ url_for('vernick') }}">
+      <label for="nombre" class="form-entry"><b>Nickname</b><br>
+        <input name="nickname" id="name" type="text" class="txt-box"
+          placeholder="&nbsp&nbsp;Nombre" required><br>
+      </label>
+      <input class="btn btn-primary" id="submit" type="submit" value="Enviar">
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+
+{% endblock javascripts %}

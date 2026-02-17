@@ -1,0 +1,173 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+
+<div class="row text-center align-items-center" id="area">
+    <div class="col-12">
+        <h3 id="cardt"> Ha Concluido el plazo de 15 días de Prueba </h3>
+    </div>
+</div>
+
+<div style="height: 5px;"> </div>
+
+<div class="row text-center align-items-center" id="area-titulo">
+    <div class="col-5">
+        <h5 style="color: white">Abonás Mensualmente</h5>
+        <h6 style="color: white">Sugún el Volumen de tus Ventas</h6>
+    </div>
+    <div class="col-5">
+        <h5 style="color: white">Ventas del ultimo mes: {{cant_ventas}}</h5>
+        <h6 style="color: white">La Cuota mensual sería: {{ metal }}
+            ${{importe_app }}</h6>
+    </div>
+    <div class="col-2">
+        <div class="mbr-section-btn text-center">
+            <a href="/contratar" class="btn btn-primary display-4">Contratar</a>
+        </div>
+    </div>
+</div>
+
+<div style="height: 45px;"> </div>
+<div class="row justify-content-around text-center align-items-center"
+    id="area1">
+    <div class="col-2" style="width: 20%;">
+        {% if metal == 'BRONCE'%}
+            <div class="card shadow">
+        {% else %}
+            <div class="card shadow opacity-50">
+        {% endif %}
+            <div style="height: 15px;"> </div>
+            <div class="plan-header">
+                <h6
+                    class="plan-title mbr-fonts-style mb-6 display-7"
+                    style="color: #0066ff;"><strong>Hasta
+                        100 Ventas</strong></h6>
+                <div class="plan-price">
+                    <p class="price mbr-fonts-style m-0 display-4"><strong>${{p_bronce}}</strong></p>
+                    <p
+                        class="price-term mbr-fonts-style mb-6 display-7">Mensuales</p>
+                </div>
+            </div>
+            <div class="plan-body">
+                <div class="plan-list mb-4">
+                    <ul
+                        class="list-group mbr-fonts-style list-group-flush display-7">
+                        <li class="list-group-item"
+                            style="color: #0066ff"> <strong> Plan:
+                                BRONCE</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-2" style="width: 20%;">
+        {% if metal == 'PLATA'%}
+            <div class="card shadow">
+        {% else %}
+            <div class="card shadow opacity-50">
+        {% endif %}
+            <div style="height: 15px;"> </div>
+            <div class="plan-header">
+                <h6
+                    class="plan-title mbr-fonts-style mb-6 display-7"
+                    style="color: #0066ff"><strong>de
+                        100 a 250 Ventas</strong></h6>
+                <div class="plan-price">
+                    <p class="price mbr-fonts-style m-0 display-4"><strong>${{p_plata}}</strong></p>
+                    <p
+                        class="price-term mbr-fonts-style mb-6 display-7">Mensuales</p>
+                </div>
+            </div>
+            <div class="plan-body">
+                <div class="plan-list mb-4">
+                    <ul
+                        class="list-group mbr-fonts-style list-group-flush display-7">
+                        <li class="list-group-item"
+                            style="color: #0066ff"> <strong>Plan:
+                                PLATA</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-2" style="width: 20%;">
+        {% if metal == 'PLATINO'%}
+            <div class="card shadow">
+        {% else %}
+            <div class="card shadow opacity-50">
+        {% endif %}
+            <div style="height: 15px;"> </div>
+            <div class="plan-header">
+                <h6
+                    class="plan-title mbr-fonts-style mb-6 display-7"
+                    style="color: #0066ff"><strong>de
+                        250 a 500 Ventas</strong></h6>
+                <div class="plan-price">
+                    <p
+                        class="price mbr-fonts-style m-0 display-4"><strong>${{p_platino}}</strong></p>
+                    <p
+                        class="price-term mbr-fonts-style mb-6 display-7">Mensuales</p>
+                </div>
+            </div>
+            <div class="plan-body">
+                <div class="plan-list mb-4">
+                    <ul
+                        class="list-group mbr-fonts-style list-group-flush display-7">
+                        <li class="list-group-item"
+                            style="color: #0066ff"><strong>PLan:
+                                PLATINO</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-2" style="width: 20%;">
+        {% if metal == 'ORO'%}
+            <div class="card shadow">
+        {% else %}
+            <div class="card shadow opacity-50">
+        {% endif %}
+            <div style="height: 15px;"> </div>
+            <div class="plan-header">
+                <h6
+                    class="plan-title mbr-fonts-style mb-6 display-7 "
+                    style="color: #0066ff"><strong>más
+                        de 500 Ventas</strong></h6>
+                <div class="plan-price">
+                    <p
+                        class="price mbr-fonts-style m-0 display-4"><strong>${{p_oro}}</strong></p>
+                    <p
+                        class="price-term mbr-fonts-style mb-6 display-7">Mensuales</p>
+                </div>
+            </div>
+            <div class="plan-body">
+                <div class="plan-list mb-4">
+                    <ul
+                        class="list-group mbr-fonts-style list-group-flush display-7">
+                        <li class="list-group-item"
+                            style="color: #0066ff"><strong>PLan:
+                                ORO</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="height: 30px;"> </div>
+    <div class="row text-center align-items-center"
+        id="area-titulo">
+        <div class="col-12">
+            <h5 style="color: white">Tu plan se modificará
+                automáticamente dependiendo de la cantidad de
+                ventas al último mes</h5>
+        </div>
+    </div>
+</div>
+<div style="height: 50px;"> </div>
+<div class="row text-center justify-content-around align-items-center">
+    <div class="col-5"></div>
+    <div class="col-2 align-self-center">
+        <a class="a-link" href="javascript:history.back()"> Volver</a>
+    </div>
+    <div class="col-5"></div>
+</div>
+{% endblock %}

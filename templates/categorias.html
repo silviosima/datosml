@@ -1,0 +1,375 @@
+{% extends "dashboard.html" %}
+
+
+{% block content %}
+
+
+  <div class="row text-center align-items-center" id="area">
+    <div class="col-6">
+      <h3 id="cardt"> Ventas por Categorías </h3>
+    </div>
+    <div class="col-4">
+      <div class="dropdown">
+          <a class="btn btn-primary dropdown-toggle btn-sm" href="#" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Ventas
+          </a>
+          <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/ventas">Ventas por precio</a></li>
+              <li><a class="dropdown-item" href="/ventas_cant">Ventas por Cantidad</a></li>
+              <li><a class="dropdown-item" href="/por_enviar">Ventas por Enviar</a></li>
+              <li><a class="dropdown-item " href="/en_transito">Ventas en Tránsito</a></li>
+              <li>
+                  <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item disabled" href="/categorias">Ventas por Categorías</a></li>
+              <li><a class="dropdown-item" href="/provincias">Ventas por Provincias</a></li>
+          </ul>
+      </div>
+    </div>
+    <div class="col-2">
+      <button class="btn btn-primary btn-sm"
+          onclick="descargarimagen()">Exportar
+          a Imagen</button>
+    </div>
+  </div>
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body"
+  style="height: 80%; overflow: auto;">
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card shadow mb-3 text-bg-light mb-3">
+      <p class="text-center" style="font-size: 5;">de Hoy</p>
+      <div class="card-body">
+        <div class="row text-center" style="align-content: center;">
+          <div class="col-12">
+            <canvas class="card-grafico" id="mychart2" height="300px"></canvas>
+          </div>
+        </div>
+        <div style="height: 5px;"> </div>
+        <div class="row text-center" id="area-grafico">
+          <div class="col-sm-6">
+            <p> {{hoy_cantidad}} ventas </p>
+          </div>
+          <div class="col-sm-6">
+            <p> Importe: {{"${:,.2f}".format(hoy_importe)}} </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card shadow mb-3 text-bg-light mb-3">
+      <p class="text-center" style="font-size: 5;">Últimos 7 Días</p>
+      <div class="card-body">
+        <div class="row text-center" style="align-content: center;">
+          <div class="col-12">
+            <canvas class="card-grafico" id="mychart3" height="300px"></canvas>
+          </div>
+        </div>
+        <div style="height: 5px;"> </div>
+        <div class="row text-center" id="area-grafico">
+          <div class="col-sm-6">
+            <p> {{cantidad_siete}} ventas </p>
+          </div>
+          <div class="col-sm-6">
+            <p> Importe: {{"${:,.2f}".format(importe_siete)}} </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card shadow mb-3 text-bg-light mb-3">
+      <p class="text-center">Ultimos 30 días</p>
+      <div class="card-body text-center">
+          <div class="col-12">
+            <canvas class="card-grafico" id="mychart4" height="300px"></canvas>
+          </div>
+        <div style="height: 5px;"> </div>
+        <div class="row text-center" id="area-grafico">
+          <div class="col-sm-6">
+            <p> {{mes_cantidad}} ventas </p>
+          </div>
+          <div class="col-sm-6">
+            <p> Importe: {{"${:,.2f}".format(mes_importe)}} </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<div style="height: 10px;"> </div>
+
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card shadow mb-3 text-bg-light mb-3">
+      <p class="text-center" style="font-size: 5;">Último Año</p>
+      <div class="card-body">
+        <div class="row text-center" style="align-content: center;">
+          <div class="col-12">
+            <canvas class="card-grafico"  id="mychart1" height="300px"></canvas>
+          </div>
+        </div>
+        <div style="height: 5px;"> </div>
+        <div class="row text-center" id="area-grafico">
+          <div class="col-sm-4">
+            <p> {{ano_cantidad}} ventas </p>
+          </div>
+          <div class="col-sm-4">
+            <p> Importe: {{"${:,.2f}".format(ano_importe)}} </p>
+          </div>
+          <div class="col-sm-4">
+            <p> Promedio: {{"${:,.2f}".format(ano_promedio)}} </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+
+<script src='https://cdn.plot.ly/plotly-latest.min.js'></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+
+<script type='text/javascript'>
+    
+    // grafico 1 año
+    //variables
+    const ano_fecha = {{ ano_fecha | safe }};
+    const ano_precio = {{ ano_precio | safe }};
+    const hoy_fecha = {{ hoy_fecha | safe }};
+    const hoy_precio = {{ hoy_precio | safe }};
+    const mes_fecha = {{ mes_fecha | safe }};
+    const mes_precio = {{ mes_precio | safe }};
+    const siete_fecha = {{ siete_fecha | safe }};
+    const siete_precio = {{ siete_precio | safe }};
+
+    var canta = ano_fecha.length;
+    var canth = hoy_fecha.length;
+    var cants = siete_fecha.length;
+    var cantm = mes_fecha.length;
+
+    function Colores(cantidad) {
+        var colores = [];
+        for (var i = 0; i < cantidad; i++) {
+            var r = Math.floor(Math.random() * 256);
+            var g = Math.floor(Math.random() * 256);
+            var b = Math.floor(Math.random() * 256);
+            colores.push("rgba(" + r + "," + g + "," + b + ",0.8)");
+        }
+        return colores;
+    }
+
+    // Crea una nueva instancia de Chart.js por año
+    var ctx1 = document.getElementById('mychart1').getContext('2d');
+
+    var mychart1 =  new Chart(ctx1, { 
+        type :  'bar' , 
+        data : { 
+            labels : ano_fecha, 
+            datasets : [{ 
+                label :  'Importe $' , 
+                data : ano_precio,
+                backgroundColor: Colores(canta),
+                //borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1,
+            }, 
+          ] 
+        }, 
+      
+        options : { 
+            intersect: false,
+            tooltipShadow: false,
+            scales : { 
+                yAxes : [{
+                    ticks : { 
+                        beginAtZero :  true,
+                        fontColor: "blue" // Cambiar color de labels
+                    } 
+                }],
+                yAxes : [{
+                    ticks : { 
+                        beginAtZero :  true,
+                        fontColor: "blue" // Cambiar color de labels
+                    } 
+                }]  
+            },
+        } 
+    });
+
+    // Crea una nueva instancia de Chart.js por dia
+    var ctx2 = document.getElementById('mychart2').getContext('2d');
+
+    var mychart2 =  new Chart(ctx2, { 
+        type :  'bar' , 
+        data : { 
+            labels : hoy_fecha, 
+            datasets : [{ 
+                label :  'Importe $' , 
+                data : hoy_precio,
+                backgroundColor: Colores(canth),
+                //borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1,
+            }, ] 
+        }, 
+      
+        options : { 
+            intersect: false,
+            tooltipShadow: false,
+            scales : { 
+                yAxes : [{
+                    ticks : { 
+                        beginAtZero :  true,
+                        fontColor: "blue" // Cambiar color de labels
+                    } 
+                }],
+                xAxes : [{
+                    ticks : { 
+                        beginAtZero :  true,
+                        fontColor: "blue" // Cambiar color de labels
+                    } 
+                }]  
+            },
+        } 
+    });
+
+    // Crea una nueva instancia de Chart.js por semana
+    var ctx3 = document.getElementById('mychart3').getContext('2d');
+
+    var mychart3 =  new Chart(ctx3, { 
+        type :  'bar' , 
+        data : { 
+            labels : siete_fecha, 
+            datasets : [{ 
+                label :  'Importe $' , 
+                data : siete_precio,
+                backgroundColor: Colores(cants),
+                //borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1,
+            }, ] 
+        }, 
+      
+        options : { 
+            intersect: false,
+            tooltipShadow: false,
+            scales : { 
+                yAxes : [{
+                    ticks : { 
+                        beginAtZero :  true,
+                        fontColor: "blue" // Cambiar color de labels
+                    } 
+                }],
+                xAxes : [{
+                    ticks : { 
+                        beginAtZero :  true,
+                        fontColor: "blue" // Cambiar color de labels
+                    } 
+                }]  
+            },
+        } 
+    });
+
+    // Crea una nueva instancia de Chart.js por mes
+    var ctx4 = document.getElementById('mychart4').getContext('2d');
+
+    var mychart4 =  new Chart(ctx4, { 
+        type :  'bar' , 
+        data : { 
+            labels : mes_fecha, 
+            datasets : [{ 
+                label :  'Importe' , 
+                data : mes_precio,
+                backgroundColor: Colores(cantm),
+                //borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1,
+            }, ] 
+        }, 
+      
+        options : { 
+            intersect: false,
+            tooltipShadow: false,
+            scales : { 
+                yAxes : [{
+                    ticks : { 
+                        beginAtZero :  true,
+                        fontColor: "blue" // Cambiar color de labels
+                    } 
+                }],
+                xAxes : [{
+                    ticks : { 
+                        beginAtZero :  true,
+                        fontColor: "blue" // Cambiar color de labels
+                    } 
+                }]  
+            },
+        } 
+    });
+
+    function descargarimagen() {
+            var zip = new JSZip();
+
+            // Guardar el primer gráfico
+            var div1 = document.getElementById('mychart1');
+            var canvas1 = document.createElement('canvas');
+            canvas1.width = div1.offsetWidth;
+            canvas1.height = div1.offsetHeight;
+            var context1 = canvas1.getContext('2d');
+            context1.drawImage(div1, 0, 0);
+            var imageDataURI1 = canvas1.toDataURL();
+            zip.file('grafico1.png', imageDataURI1.substr(imageDataURI1.indexOf(',') + 1), { base64: true });
+
+            // Guardar el Segundo gráfico
+            var div1 = document.getElementById('mychart2');
+            var canvas1 = document.createElement('canvas');
+            canvas1.width = div1.offsetWidth;
+            canvas1.height = div1.offsetHeight;
+            var context1 = canvas1.getContext('2d');
+            context1.drawImage(div1, 0, 0);
+            var imageDataURI1 = canvas1.toDataURL();
+            zip.file('grafico2.png', imageDataURI1.substr(imageDataURI1.indexOf(',') + 1), { base64: true });
+
+            // Guardar el Tercer gráfico
+            var div1 = document.getElementById('mychart3');
+            var canvas1 = document.createElement('canvas');
+            canvas1.width = div1.offsetWidth;
+            canvas1.height = div1.offsetHeight;
+            var context1 = canvas1.getContext('2d');
+            context1.drawImage(div1, 0, 0);
+            var imageDataURI1 = canvas1.toDataURL();
+            zip.file('grafico3.png', imageDataURI1.substr(imageDataURI1.indexOf(',') + 1), { base64: true });
+
+            // Guardar el Cuarto gráfico
+            var div1 = document.getElementById('mychart4');
+            var canvas1 = document.createElement('canvas');
+            canvas1.width = div1.offsetWidth;
+            canvas1.height = div1.offsetHeight;
+            var context1 = canvas1.getContext('2d');
+            context1.drawImage(div1, 0, 0);
+            var imageDataURI1 = canvas1.toDataURL();
+            zip.file('grafico4.png', imageDataURI1.substr(imageDataURI1.indexOf(',') + 1), { base64: true });
+
+            // Generar y descargar el archivo ZIP
+            zip.generateAsync({ type: 'blob' })
+                .then(function(content) {
+                    var link = document.createElement('a');
+                    link.href = URL.createObjectURL(content);
+                    link.download = 'grafico ventas por Categorias.zip';
+                    link.click();
+                });
+        }
+
+    </script>
+
+    {% endblock javascripts %}

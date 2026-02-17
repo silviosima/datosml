@@ -1,0 +1,33 @@
+{% extends "dashboard.html" %}
+
+
+{% block content %}
+
+<!--   Contacto    ........ -->
+<section id="contact"  class="contact-section text-center">
+  <div class="row text-center align-items-center" id="area">
+    <div class="col-12"> <h2 id="cardt2">Contacto</h2> </div>
+  </div>
+  <div class="section-text">
+    <p>Envianos tus dudas, consultas o sugerencias <br>Nos cantactaremos en breve para orientarte o resolver tus dudas sobre nuestros servicios <br> Si prefieres que te llame un operador, solo deja tu número telefonico en mensaje.</p>
+  </div>
+  <div class="contact-info">
+    <div class="form-box">
+      <form id="form" class="contact-form" method="POST" action="{{ url_for('contacto') }}">
+        <label for="nombre" class="form-entry"><b>Nombre</b><br>
+          <input name="nombre" id="name" type="text" class="txt-box" placeholder="&nbsp&nbsp;Nombre" required><br>
+        </label>
+        <label for="email" class="form-entry"><b>Email</b> <br>
+          <input name="email" id="email" type="email" class="txt-box" placeholder="&nbsp&nbsp;Email" required><br>
+        </label>
+        <label for="mensaje" class="form-entry"><b>Mensaje</b><br>
+          <textarea name="mensaje" id="message" type="textarea" class="txt-box" placeholder="&nbsp;Opcional"></textarea><br>
+        </label><br>
+        <input class="btn btn-primary" id="submit" type="submit" value="Enviar">
+      </form>
+    </div>
+  </div>
+
+</section>
+
+{% endblock %}

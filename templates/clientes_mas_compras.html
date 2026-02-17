@@ -1,0 +1,153 @@
+{% extends "dashboard.html" %}
+
+
+{% block content %}
+
+<div class="row text-center align-items-center" id="area">
+    <div class="col-6">
+        <h3 id="cardt">Clientes Reincidentes del año</h3>
+    </div>
+    <div class="col-3">
+        <div class="dropdown">
+            <a class="btn btn-primary dropdown-toggle btn-sm" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Clientes
+            </a>
+            {% if texto_menu == "mes" %}
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/clientes">Del último mes</a></li>
+                <li><a class="dropdown-item disabled" href="/clientes_anio">Del último año</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="/reincidentes">Reincidentes</a></li>
+                <li><a class="dropdown-item " href="/clientes_ciudad">Por ciudad</a></li>
+                <li><a class="dropdown-item " href="/clientes_provincias">Por provincias</a></li>
+            </ul>
+            {% endif %}
+            {% if texto_menu == "anio" %}
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/clientes">Del último mes</a></li>
+                <li><a class="dropdown-item disabled" href="/clientes_anio">Del último año</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="/reincidentes">Reincidentes</a></li>
+                <li><a class="dropdown-item " href="/clientes_ciudad">Por ciudad</a></li>
+                <li><a class="dropdown-item " href="/clientes_provincias">Por provincias</a></li>
+            </ul>
+            {% endif %}
+            {% if texto_menu == "reins" %}
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/clientes">Del último mes</a></li>
+                <li><a class="dropdown-item" href="/clientes_anio">Del último año</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item disabled" href="/reincidentes">Reincidentes</a></li>
+                <li><a class="dropdown-item " href="/clientes_ciudad">Por ciudad</a></li>
+                <li><a class="dropdown-item " href="/clientes_provincias">Por provincias</a></li>
+            </ul>
+            {% endif %}
+            {% if texto_menu == "ciudad" %}
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/clientes">Del último mes</a></li>
+                <li><a class="dropdown-item" href="/clientes_anio">Del último año</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="/reincidentes">Reincidentes</a></li>
+                <li><a class="dropdown-item disabled" href="/clientes_ciudad">Por ciudad</a></li>
+                <li><a class="dropdown-item " href="/clientes_provincias">Por provincias</a></li>
+            </ul>
+            {% endif %}
+            {% if texto_menu == "provincias" %}
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/clientes">Del último mes</a></li>
+                <li><a class="dropdown-item" href="/clientes_anio">Del último año</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="/reincidentes">Reincidentes</a></li>
+                <li><a class="dropdown-item " href="/clientes_ciudad">Por ciudad</a></li>
+                <li><a class="dropdown-item disabled" href="/clientes_provincias">Por provincias</a></li>
+            </ul>
+            {% endif %}
+          
+        </div>
+    </div>
+    <div class="col-3">
+        <button class="btn btn-primary btn-sm" onclick="descargarTabla()">Exportar a Pdf</button>
+    </div>
+</div>
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body" style="height: 75%; overflow: auto;">
+    <table class="table table-bordered table-striped" id="miTabla">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th class="importet">Importe</th>
+          <th>Cliente</th>
+          <th>Ciudad</th>
+          <th>Provincia</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in datos %}
+        <tr>
+            <td>{{item['fecha']}}</td>
+            <td>{{item['Producto']}}</td>
+            <td>{{item['Cantidad']}}</td>
+            <td>{{item['Precio']}}</td>
+            <td>{{item['Nombre_comprad']}}</td>
+            <td>{{item['Ciudad']}}</td>
+            <td>{{item['Provincia']}}</td>
+            
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+</div>
+
+<div class="card-pie">
+    <div class="row text-center">
+        <div class="col-6">
+            <div class="card-content-pie">
+                <p>{{cont_cantidad}} ventas</p>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card-content-pie">
+                <p>Importe {{"${:,.2f}".format(cont_importe)}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block javascripts %}
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+ <script src="https://cdn.sheetjs.com/xlsx-0.19.3/package/dist/xlsx.full.min.js"></script>
+ 
+ <script>
+ function descargarTabla() {
+ var tabla = document.getElementById("miTabla");
+ 
+ var wb = XLSX.utils.table_to_book(tabla, { sheet: "Ventas" });
+ var wbout = XLSX.write(wb, { bookType: "xls", type: "array" });
+ var blob = new Blob([wbout], { type: "application/octet-stream" });
+ var url = URL.createObjectURL(blob);
+ var a = document.createElement("a");
+ a.href = url;
+ a.download = "Cliente con mas compras.xls";
+ a.click();
+ URL.revokeObjectURL(url);
+ }
+ 
+ </script>
+
+{% endblock javascripts %}

@@ -1,0 +1,120 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="row text-center align-items-center" id="area">
+    <div class="col-12"> <h2 id="cardt">Comparar con Competidor</h2> </div>
+</div>
+
+<div style="height: 10px;"> </div>
+
+<div class="row justify-content-around text-center" style="height: 85%;" id="area1">
+    <div class="col-sm-6 text-center" id="area3">
+        <h2 id="cardt">Competidor: {{compet}} </h2>
+        <img src="{{ foto }}" alt="" style="width: 200px;">
+        <div style="height: 10px;"> </div>
+        <h4>{{titulo}}</h4>
+        <div style="height: 10px;"> </div>
+        <h4 id="cardt">Precio: {{"${:,.2f}".format(precio)}}</h4>
+        <h5>Vendidas: {{vendidas}}</h5>
+    </div>
+
+    <div class="col-sm-6" id="area3">
+        <div class="custom-container align-items-center">
+
+            <div class="row text-center">
+                <div class="col"  id="primera">
+                    <h2 id="cardt"> Elegir Publicacion</h2>
+                    <input class="form-control form-control-lg" type="text" id="searchInput" placeholder="Escribe para buscar">
+                    <div style="height: 5px;"> </div>
+                    <div id="resultContainer" style="max-height: 360px; border: 2px solid rgb(106, 161, 243); overflow:auto;border-radius: 5px;"></div>
+                </div>
+                <div id="detalleContainer" style="display: none;"></div>
+                <div style="height: 5px;"> </div>
+            </div>
+
+        </div>
+        <div style="height: 15px;"> </div>
+    </div>
+    <a class="a-link" href="javascript:history.back()"> Volver</a>
+</div>
+
+<div style="height: 35px;"> </div>
+
+{% endblock %}
+
+{% block javascripts %}
+<script>
+const data = {{ js | safe }};
+
+const searchInput = document.getElementById("searchInput");
+const resultContainer = document.getElementById("resultContainer");
+const detalleContainer = document.getElementById("detalleContainer");
+const primera = document.getElementById("primera");
+
+// Función para mostrar los resultados
+function mostrarResultados(resultados) {
+    resultContainer.innerHTML = ""; // Limpiar el contenedor
+
+    if (resultados.length === 0) {
+        resultContainer.textContent = "No se encontraron resultados.";
+        return;
+    }
+
+    resultados.forEach(item => {
+        const resultItem = document.createElement("div");
+        resultItem.textContent = item.titulo;
+        resultItem.addEventListener("click", () => mostrarDatosAdjuntos(item));
+        resultContainer.appendChild(resultItem);
+    });
+}
+
+// Función para mostrar los detalles
+function mostrarDatosAdjuntos(item) {
+    // Oculta el contenedor de resultados
+    resultContainer.style.display = "none";
+    primera.style.display = "none";
+
+    // Crea un nuevo div para mostrar los detalles
+    const detalleDiv = document.createElement("div");
+    detalleDiv.innerHTML = `
+        <h2 id="cardt"> Mi Publicación </h2>
+        <img src="${item.Imagen}" alt="Imagen" style="width: 200px;">
+        <div style="height: 10px;"> </div>
+        <h4>${item.titulo}</h4>
+        <div style="height: 10px;"> </div>
+        <h4 id="cardt">Precio: $${item.Precio.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h4>
+        <h5>Vendidas: ${item.vendidas}</h5>
+        <button class="btn btn-primary btn-sm" onclick="ocultarDetalle()">Cerrar</button>`;
+    detalleContainer.appendChild(detalleDiv);
+    detalleContainer.style.display = "block";
+}
+
+// Función para ocultar el detalle y volver a mostrar los resultados
+    function ocultarDetalle() {
+    detalleContainer.style.display = "none";
+    detalleContainer.innerHTML = ""; // Limpia el contenido
+    resultContainer.style.display = "block";
+    primera.style.display = "block";
+}
+
+// Función para filtrar los resultados
+function filtrarResultados() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const resultadosFiltrados = data.filter(item => item.titulo.toLowerCase().includes(searchTerm));
+    mostrarResultados(resultadosFiltrados);
+}
+
+// Escuchar eventos de entrada en el campo de búsqueda
+searchInput.addEventListener("input", filtrarResultados);
+searchInput.addEventListener("keydown", function (event) {
+    if (event.keyCode === 8) { // Comprueba si la tecla presionada es el Backspace (código de tecla 8)
+        borrarResultados();
+    }
+});
+
+function borrarResultados() {
+    resultContainer.innerHTML = "";
+}
+
+</script>
+{% endblock javascripts %}

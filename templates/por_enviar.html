@@ -1,0 +1,210 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+
+<div class="row text-center align-items-center" id="area">
+    <div class="col-6">
+        <h3 id="cardt">Ventas por Enviar</h3>
+    </div>
+    <div class="col-4">
+        <div class="dropdown">
+            <a class="btn btn-primary dropdown-toggle btn-sm" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Ventas
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/ventas">Ventas por Precios</a></li>
+                <li><a class="dropdown-item" href="/ventas_cant">Ventas por Cantidad</a></li>
+                <li><a class="dropdown-item disabled" href="/por_enviar">Ventas por
+                        Enviar</a></li>
+                <li><a class="dropdown-item " href="/en_transito">Ventas en
+                        Tránsito</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="/categorias">Ventas por
+                        Categorías</a></li>
+                <li><a class="dropdown-item" href="/provincias">Ventas por
+                        Provincias</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-2">
+        <button class="btn btn-primary btn-sm" onclick="descargarTabla()">Exportar
+            a Pdf</button>
+    </div>
+</div>
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body" style="height: 85%; overflow: auto;">
+    <!-- Primer tarjeta con datos de las Ventas-->
+    <div class="row text-center" id="area">
+        <div class="col-4 align-self-center">
+            <div class="card-content">
+                <p>Cantidad de Ventas</p>
+                <p class="price">{{cp}}</p>
+            </div>
+        </div>
+        <div class="col-4 align-self-center">
+            <div class="card-content">
+                <p>Total de Ventas</p>
+                <p class="price">{{"${:,.2f}".format(sp)}}</p>
+            </div>
+        </div>
+        <div class="col-4 align-self-center">
+            <div class="card-content">
+                <p>Promedio de Venta</p>
+                <p class="price">{{"${:,.2f}".format(pp)}}</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="height: 20px;"> </div>
+
+    <!--  Tarjeta de Gráficos  -->
+    <div class="card-grafico">
+        <div class="row text-center" style="align-content: center;">
+            <div class="col-2"> </div>
+            <div class="col-8">
+                <canvas class="card-grafico" id="mychart"></canvas>
+            </div>
+            <div class="col-2"></div>
+        </div>
+    </div>
+
+    <!--<div style="height: 10px;"> </div>-->
+    <div class="card-horizontal"></div>
+
+    <!-- crear tabla y colocar resultados -->
+    <table class="table table-bordered table-striped" id="miTabla">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th class="importet">Importe</th>
+                <th>Cliente</th>
+                <th>Provincia</th>
+                <th> Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in ventasp%}
+            <tr>
+                <td>{{item['Producto']}}</td>
+                <td>{{item['Cantidad']}}</td>
+                <td>{{"${:,.2f}".format(item['Precio'])}}</td>
+                <td>{{item['Nombre_comprad']}}</td>
+                <td>{{item['Provincia']}}</td>
+                <td><a href="https://www.mercadolibre.com.ar/ventas/{{item['Orden id']}}/detalle" target="_blank">Envío</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@latest/dist/Chart.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+
+<script type='text/javascript'>
+    //variables
+    const afecha = {{ afecha | safe }};
+    const aprecio = {{ aprecio | safe }};
+
+    var canta = afecha.length;
+
+    function Colores(cantidad) {
+        var colores = [];
+        for (var i = 0; i < cantidad; i++) {
+            var r = Math.floor(Math.random() * 256);
+            var g = Math.floor(Math.random() * 256);
+            var b = Math.floor(Math.random() * 256);
+            colores.push("rgba(" + r + "," + g + "," + b + ",0.8)");
+        }
+        return colores;
+    }
+
+    // Crea una nueva instancia de Chart.js
+    var ctx = document.getElementById('mychart').getContext('2d');
+
+    var mychart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: afecha,
+            datasets: [{
+                label: 'Importe',
+                data: aprecio,
+                backgroundColor: Colores(canta),
+            },]
+        },
+        options: {
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        beginAtZero: true,
+                        fontColor: "blue" // Cambiar color de labels
+                    }
+                }],
+                xAxes: [{
+                    ticks: {
+                        beginAtZero: true,
+                        fontColor: "blue" // Cambiar color de labels
+                    }
+                }]
+            },
+
+            title: {
+                display: true,
+                //text: 'Ventas {{texto_menu}}',
+                color: '#195',
+            }
+        }
+    });
+
+    function descargarTabla() {
+    var doc = new jsPDF('p', 'pt', 'letter');  
+    var htmlstring = '';  
+    var tempVarToCheckPageHeight = 0;  
+    var pageHeight = 0;
+    var canvas = document.getElementById('mychart');
+    var imagenb64 = canvas.toDataURL('image/png');
+    pageHeight = doc.internal.pageSize.height;  
+    specialElementHandlers = {  
+        // element with id of "bypass" - jQuery style selector  
+        '#bypassme': function(element, renderer) {  
+            // true = "handled elsewhere, bypass text extraction"  
+            return true  
+        }  
+    };  
+    margins = {  
+        top: 150,  
+        bottom: 60,  
+        left: 40,  
+        right: 40,  
+        width: 600  
+    };  
+    var y = 20;  
+    doc.setLineWidth(1);
+    //doc.setFontSize(20);
+    const docWidth = doc.internal.pageSize.getWidth();
+    const docHeight = doc.internal.pageSize.getHeight();
+    doc.setTextColor(36,102,177);
+    doc.text(docWidth / 2, y = y + 30, "Ventas pr enviar",{ align: "center" });
+    doc.line(0, 60, docWidth, 60);
+    doc.addImage(imagenb64, "PNG", 90, 50, 450, 250);
+    doc.autoTable({  
+        html: '#miTabla', 
+        startY: 345,
+        //margin: 145,
+        theme: 'grid',  
+        styles: {  
+            minCellHeight: 40  
+        }  
+    })  
+    doc.save('Ventas por enviar');  
+}  
+</script>
+
+{% endblock javascripts %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row align-items-center">
+    <div class="col-md-6 area1 mx-auto">
+        <div class="card shadow">
+            <article class="card-body mw-100 mx-auto text-center" style="text-align: center;">
+                <h4 class="card-title mb-4 mt-1 text-center">{{titulo}}</h4>
+                <hr>
+                {% if subtitulo %}
+                <h6>{{ subtitulo }}</h6>
+                {% endif %}
+                <hr>
+                {% if error %}
+                <br>
+                <h2> {{error}}</h2>
+                <hr>
+                {% endif %}
+                <div class="col-md-12 text-center">
+                    <a class="btn btn-primary btn-sm" href="/login" role="button"> Salir </a>
+                </div>
+            </article>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

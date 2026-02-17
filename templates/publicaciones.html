@@ -1,0 +1,58 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+
+<div class="row text-center" id="area">
+  <div class="col"> <h2 id="cardt"> Publicaciones </h2>
+    <form method="POST" action="{{ url_for('publicaciones') }}" class="d-flex"
+      role="search">
+      <input name="buscar" class="form-control me-2" type="search"
+        placeholder="Buscar" aria-label="Search">
+      <button class="btn btn-primary" type="submit">Buscar</button>
+    </form>
+  </div>
+  <div style="height: 5px;"> </div>
+</div>
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body"
+  style="height: 75%; overflow: auto;">
+  <!-- iteracion de los resultados -->
+  {% for item in publica %}
+  <div class="card-horizontal" style="background-color: rgb(243, 243, 243);">
+    <div class="container">
+      <div class="row">
+        <div class="col-2 align-self-center">
+          <div class="card-image">
+            <img src="{{item['Imagen']}}" alt>
+          </div>
+        </div>
+
+        <div class="col-8 align-self-center">
+          <div class="card-content">
+            <p><b>{{item['titulo']}}</b></p>
+            <p class="price">Precio $ {{item['Precio']}}</p>
+            <p>Categoría: {{item['vendidas']}}</p>
+          </div>
+        </div>
+
+        <div class="col-2 text-center">
+          <div class="card-content align-items-center">
+            <br>
+            <a class="a-link" href="{{item['link']}}" target="_blank">Publicación</a>
+            <a class="a-link"
+              href="https://www.mercadolibre.com.ar/simulador-de-costos?itemId={{item['id producto']}}#source=listing"
+              target="_blank">Costos</a>
+            <a class="a-link"
+              href="https://www.mercadolibre.com.ar/publicaciones/{{item['id producto']}}/modificar"
+              target="_blank">Modificar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="height: 5px;"> </div>
+  {% endfor %}
+  <!-- Fin iteracion de los resultados-->
+
+</div>
+{% endblock %}

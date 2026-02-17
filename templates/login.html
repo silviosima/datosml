@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row align-items-center">
+  <div class="col-md-6 area1 mx-auto">
+    <div class="card shadow">
+
+      <article class="card-body mw-100 mx-auto">
+        <h4 class="card-title mb-4 mt-1 text-center">Login</h4>
+          {% if error %}
+		        <p style="color: red;">{{ error }}</p>
+	        {% endif %}
+
+
+        <hr>
+        
+          <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group ">
+              <input name="username" class="form-control"
+                placeholder="Email" type="email" autofocus="">
+            </div>
+            <br>
+            <div class="form-group">
+              <input name="password" class="form-control" placeholder="Password"
+                type="password">
+            </div>
+            <br>
+            <div class="d-flex flex-row text-center mx-auto h-30">
+              <a class="small" href="{{ url_for('registro') }}" style="text-decoration: none;" >Registrarse</a>
+                <div class="container p-3">
+                  
+                </div>
+              <button type="submit" class="btn btn-primary btn-block btn-sm"> Login</button>
+            </div>
+            <br>
+            <div class="col-md-12 text-center">
+              <a class="small" style="text-decoration: none;" href="{{ url_for('olvide_contraseña') }}">Olvidé mi Contraseña</a>
+            </div>
+
+          </form>
+        </article>
+      </div>
+    </div>
+  </div>
+  {% endblock %}

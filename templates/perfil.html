@@ -1,0 +1,118 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+
+<div class="row  text-center" id="area">
+    <div class="col"> <h2 id="cardt"> Mi Perfil </h2> </div>
+</div>
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body"
+    style="height: 85%; overflow: auto;">
+    <div class="card shadow mb-3 text-bg-light mb-3">
+        <div class="row g-0">
+            <div
+                class="col-md-4 d-flex justify-content-right align-items-center ">
+                <img src="{{ logo }}" id="logo_user1" alt="...">
+            </div>
+            <div class="col-md-4">
+                <div class="card-body">
+                    <h6 class="card-title">{{ nombre }}</h6>
+                    <h6 class="card-text">Id de Usuario: {{id}}</h6>
+                    <h6 class="card-text">Activo en Datos desde: {{fecha}}</h6>
+                </div>
+            </div>
+            <div class="col-md-4">
+            </div>
+        </div>
+    </div>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="alert">
+        <span class="closebtn"
+            onclick="this.parentElement.style.display='none';">&times;</span>
+        {% for message in messages %}
+        {{ message }}
+        {% endfor %}
+    </div>
+    <div style="height: 5px;"> </div>
+    {% endif %}
+    {% endwith %}
+
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="card shadow mb-3 text-bg-light mb-3">
+                <div class="card-body">
+                    <h5 class="card-title" id="cardt">Estado de la Cuenta</h5>
+                    <p class="card-text"><b> Estado: </b> {{ mensaje }}</p>
+                    <p class="card-text"><b> Fecha último pago: </b> {{ apellido
+                        }}</p>
+                    <p class="card-text"><b> Próximo Vencimiento: </b> {{ email
+                        }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <div class="card shadow mb-3 text-bg-light mb-3">
+                <div class="card-body">
+                    <h5 class="card-title" id="cardt">Ubicación</h5>
+                    <p class="card-text"><b> Dirección: </b> {{ direccion }}</p>
+                    <p class="card-text"><b> Ciudad: </b> {{ ciudad }} ,
+                        {{estado}}</p>
+                    <p class="card-text"><b> Código Postal: </b> {{ cp }} </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="height: 5px;"> </div>
+
+    {% if cuit !=None %}
+    <div class="row justify-content-around">
+        <div class="col-sm-6">
+            <div class="card shadow mb-3 text-bg-light mb-3">
+                <div class="card-body">
+                    <h5 class="card-title" id="cardt">Datos de Facturación</h5>
+                    <p class="card-text"><b> Razón Social: </b> {{ razon }}</p>
+                    <p class="card-text"><b> Condicion: </b> {{ condicion }}</p>
+                    <p class="card-text"><b> Cuit: </b> {{ cuit }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="row justify-content-around">
+        <div class="col-6 ">
+            <div class="card shadow mb-3 text-bg-light mb-3">
+                <form method="POST" action="/datos_facturacion">
+                    <h5 class="card-title" id="cardt">Datos de Facturación</h5>
+                    <br>
+                    <div class="form-group">
+                        <input name="razon" class="form-control"
+                            placeholder="Razón Social"
+                            type="text" autofocus required>
+                    </div>
+                    <br>
+                    <div class="form-group">
+                        <input name="cuit" class="form-control"
+                            placeholder="Cuit sin guiones,ni puntos"
+                            type="text" required>
+                    </div>
+                    <br>
+                    <div class="form-group">
+                        <input name="condicion" class="form-control"
+                            placeholder="Condición ante el IVA"
+                            type="text" required>
+                    </div>
+                    <br>
+                    <div class="col-md-12 text-center">
+                        <button type="submit" class="btn btn-primary btn-block">Guardar</button>
+                        <div class="container p-3"> </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

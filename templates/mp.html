@@ -1,0 +1,113 @@
+{% extends "dashboard.html" %} {% block content %}
+<div style="height: 20px"></div>
+<div class="row justify-content-center">
+  <div class="col-sm-6"
+    style=" width: 46%; border-radius: 8px; box-shadow: 0 5px 8px rgba(33, 41, 52, 0.75);"
+    id="area">
+    <div style="height: 20px"></div>
+    <h4 style="color: #006ab8; text-align: center">{{titulo}}</h4>
+    <hr />
+    <p><b>Categoría:</b> {{metal}}</p>
+    <hr />
+    <p><b>Importe mensual:</b> $ {{importe}}</p>
+    <hr />
+    <p><b>Nombre:</b> {{ nombre1 }}</p>
+    <hr />
+    <p>
+      Esta es la primer Cuota mensual a pagar, el vencimiento de las mismas son
+      los dia 10 de cada mes
+    </p>
+    <div style="height: 20px"></div>
+    <hr />
+    <div id="walletBrick_container" style="width: 60%; margin: 0 auto"></div>
+  </div>
+</div>
+
+<script src="https://sdk.mercadopago.com/js/v2"></script>
+
+<script>
+  const mp = new MercadoPago('TEST-e85d8a85-018e-47a9-80fe-1a19a32ce5bb', {locale: 'es-AR'});
+  const bricksBuilder = mp.bricks();
+  const renderWalletBrick = async (bricksBuilder) => {
+  const settings = {
+              initialization: {
+                redirectMode: 'self',
+              },
+              customization: {
+                texts: {
+                  action: 'pay',
+                  valueProp: 'security_safety',
+                },
+                visual: {
+                  hideValueProp: false,
+                  buttonBackground: 'default', // default, black, blue, white
+                  valuePropColor: 'grey', // grey, white
+                  buttonHeight: '48px', // min 48px - max free
+                  borderRadius: '6px',
+                  verticalPadding: '16px', // min 16px - max free
+                  horizontalPadding: '0px', // min 0px - max free
+                },
+                checkout: {
+                  theme: {
+                    elementsColor: '#4287F5', // color hex code
+                    headerColor: '#4287F5', // color hex code
+                  },
+                },
+              },
+              callbacks: {
+                onReady: () => {
+                /*
+                Callback called when Brick is ready.
+                Here you can hide loadings from your site, for example.
+                */
+                },
+                onSubmit: (formData) => {
+                  /*
+                  Callback called when clicking Wallet Brick
+                  this is possible because the brick is a button
+                  at this time of submit, you must create the preference
+                  */
+                  const yourRequestBodyHere = {
+                    items: [
+                      {
+                        id: '111',
+                        title: 'Pago Cuota',
+                        description: 'Cuota Mensual Datos',
+                        quantity: 1,
+                        unit_price: {{importe}},
+                      },
+                    ],
+                    purpose: 'wallet_purchase',
+                  };
+                  return new Promise((resolve, reject) => {
+                    fetch('/create_preference', {
+                      method: 'POST',
+                      headers: {
+                        'Content-Type': 'application/json',
+                      },
+                        body: JSON.stringify(formData),
+                      })
+                        .then((response) => response.json())
+                        .then((response) => {
+                          console.log(response)
+                        // resolve the promise with the ID of the preference
+                        resolve(response.id);
+                      })
+                      .catch((error) => {
+                        console.log(error)
+                        // handle error response when trying to create preference
+                        reject();
+                      });
+                  });
+                },
+              },
+            };
+            window.walletBrickController = await bricksBuilder.create(
+              'wallet',
+              'walletBrick_container',
+              settings,
+            );
+          };
+          renderWalletBrick(bricksBuilder);
+</script>
+{% endblock %}

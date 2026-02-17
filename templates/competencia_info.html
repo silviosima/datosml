@@ -1,0 +1,78 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="row text-center align-items-center" id="area">
+    <div class="col-12"> <h2 id="cardt">Competencia</h2> </div>
+</div>
+
+<div style="height: 20px;"> </div>
+
+<div class="custom_container text-center">
+    <div class="row align-items-start">
+        <div class="col-3">
+            <div class="card-grafico text-center"> Te vamos a Ayudar</div>
+            <div style="height: 10px;"> </div>
+            <div class="card" style="width: 100%;">
+                <img src="{{url_for('static', filename='img/buscac.png')}}" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <p class="card-text">Para identificar a tus competidores directos en Mercado Libre Argentina, puedes seguir estos pasos:
+                </p>
+                </div>
+              </div>
+        </div>
+        <div class="col-3">
+            <div class="card-grafico text-center"> Busco mi Competencia </div>
+            <div style="height: 10px;"> </div>
+            <div class="card" style="width: 100%;">
+                <img src="{{url_for('static', filename='img/meli01.png')}}" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <p class="card-text">Realiza una búsqueda utilizando palabras clave relacionadas con tus productos y dar click en el producto que te interese seguir. </p>
+                </div>
+              </div>
+        </div>
+        <div class="col-3">
+            <div class="card-grafico text-center"> Datos del Vendedor </div>
+            <div style="height: 10px;"> </div>
+            <div class="card" style="width: 100%;">
+                <img src="{{url_for('static', filename='img/meli02.png')}}" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <p class="card-text">A la derecha y mas abajo en la página encontrarás este texto, dar click allí para continuar "Ver mas datos de este vendedor"</p>
+                </div>
+              </div>
+        </div>
+        <div class="col-3">
+            <div class="card-grafico text-center"> Nickname</div>
+            <div style="height: 10px;"> </div>
+            <div class="card" style="width: 100%;">
+                <img src="{{url_for('static', filename='img/meli03.png')}}" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <p class="card-text">Al entrar arriba en negrita te aparece el nombre o Nickname del vendedor, que necesitaremos para hacer el seguimiento.</p>
+                </div>
+              </div>
+        </div>
+
+    </div>
+</div>
+
+<div style="height: 10px;"> </div>
+
+<div class="section-text text center">
+  <p>Apunta el nickname (Máximo 3 competidores), los necesitaras luego de pulsar continuar</p>
+</div>
+
+<div style="height: 10px;"> </div>
+
+<div class="row text-center align-items-center">
+    <div class="col-12">
+        <div class="mbr-section-btn text-center"><a
+            href="{{ url_for('competencia_nick') }}"
+            class="btn btn-primary display-4">Continuar</a>
+    </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+
+{% endblock javascripts %}

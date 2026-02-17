@@ -1,0 +1,46 @@
+en py 
+
+if password:
+    hashed_password = generate_password_hash(password, method='sha256')
+    user.password = hashed_password
+
+    db.session.commit()
+    flash('Your password has been updated! You are now able to log in', 'success')
+    return redirect(url_for('auth.login'))
+  return render_template('reset_password.html')
+
+  en html 
+   <hr>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+            {% if category == 'message' %}
+              <div class="alert alert-danger" role="alert">
+            {% else %}
+              <div class="alert alert-{{ category }}" role="alert">
+            {% endif %}
+              {{ message }}
+            </div>
+        {% endfor %}
+      {% endif %}
+  {% endwith %}
+
+
+o tambien sin categorias
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class=flashes>
+    {% for message in messages %}
+      <li>{{ message }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+{% block body %}{% endblock %}
+
+
+enviar mensajes flash  a la siguente paguina llamada
+documentacion: https://flask.palletsprojects.com/es/latest/patterns/flashing/
+
+

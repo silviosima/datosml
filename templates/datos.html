@@ -1,0 +1,365 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+
+<div class="row  text-center" id="area">
+  <div class="col"> <h2 id="cardt"> Datos de Usuario </h2> </div>
+</div>
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body"
+  style="height: 85%; overflow: auto;">
+  <div class="card shadow mb-3 text-bg-light mb-3">
+    <div class="row g-0">
+      <div class="col-md-4 d-flex justify-content-right align-items-center ">
+        <img src="{{ logo }}" id="logo_user1" alt="...">
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <h6 class="card-title">{{ nombre }}</h6>
+          <h6 class="card-text">Id de Usuario: {{id}}</h6>
+          <h6 class="card-text"> Fecha Inicio Vendedor: {{fecha}}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-6">
+      <div class="card shadow mb-3 text-bg-light mb-3">
+        <div class="card-body">
+          <h5 class="card-title" id="cardt">Datos Personales</h5>
+          <p class="card-text"><b> Nombre: </b> {{ f_nombre }}</p>
+          <p class="card-text"><b> Apellido: </b> {{ apellido }}</p>
+          <p class="card-text"><b> Email: </b> {{ email }}</p>
+          <p class="card-text"><b> Documento : </b> {{ dni }} {{ dninum }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6">
+      <div class="card shadow mb-3 text-bg-light mb-3">
+        <div class="card-body">
+          <h5 class="card-title" id="cardt">Ubicación</h5>
+          <p class="card-text"><b> Dirección: </b> {{ direccion }}</p>
+          <p class="card-text"><b> Ciudad: </b> {{ ciudad }} , {{estado}}</p>
+          <p class="card-text"><b> Código Postal: </b> {{ cp }} </p>
+          <p class="card-text"> <b> Teléfono: </b> {{area}} <b> Alternativo:</b>
+            {{telalter}} </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row  text-center" id="area">
+    <div class="col"> <b> Mis Datos en Mercado Libre:</b> <a href={{perfil}}
+        target="_blank">Link a mis Datos</a></div>
+  </div>
+  <div style="height: 5px;"> </div>
+
+  <!---  Metricas -->
+  <div class="row text-center" id="area">
+    <div class="col">
+      <h2 id="cardt"> Metricas </h2>
+    </div>
+  </div>
+
+  <div style="height: 5px;"> </div>
+
+  <div class="row">
+    <div class="col-sm-6">
+      <div class="card shadow mb-3 text-bg-light mb-3">
+        <div class="card-body">
+          <h5 class="card-title" id="cardt">{{nombre}}</h5>
+          <p class="card-text"><b>{{anios}} </b> años Vendiendo en Mercado Libre</p>
+          <p class="card-text"><b> Experiencia: </b> {{ experiencia }}</p>
+          <div class="row">
+            <div class="col-3 align-self-start">
+              <p class="card-text"> Nivel: {{nivel}} </p>
+            </div>
+            <div class="col-7 align-self-start">
+
+              <div class="termometro">
+                <svg width="300" height="10" viewBox="0 0 280 10">
+                  <g id="Group 5 Copy 3">
+                    {% if nivel_color=='0' %}
+                    <path id="1" fill-rule="evenodd" clip-rule="evenodd" d="M0
+                          1H55V9H0V1Z" fill="#F23D4F" fill-opacity="0.5">
+                    </path>
+                    <path id="2" fill-rule="evenodd" clip-rule="evenodd" d="M60
+                          1H115V9H60V1Z"
+                      fill="#FFB657" fill-opacity="0.5"></path>
+                    <path id="3" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M120
+                          0H175V10H120V0Z"
+                      fill="#FEF211" fill-opacity="0.5"></path>
+                    <path id="4" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M180
+                          1H235V9H180V1Z"
+                      fill="#AEEF1B" fill-opacity="0.5"></path>
+                    <path id="5" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M240
+                          1H295V9H240V1Z"
+                      fill="#00A650" fill-opacity="0.5"></path>
+                    {% endif %}
+                    {% if nivel_color=='1' %}
+                    <path id="1" fill-rule="evenodd" clip-rule="evenodd" d="M0
+                          1H55V9H0V1Z" fill="#F23D4F">
+                    </path>
+                    <path id="2" fill-rule="evenodd" clip-rule="evenodd" d="M60
+                          1H115V9H60V1Z"
+                      fill="#FFB657" fill-opacity="0.5"></path>
+                    <path id="3" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M120
+                          0H175V10H120V0Z"
+                      fill="#FEF211" fill-opacity="0.5"></path>
+                    <path id="4" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M180
+                          1H235V9H180V1Z"
+                      fill="#AEEF1B" fill-opacity="0.5"></path>
+                    <path id="5" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M240
+                          1H295V9H240V1Z"
+                      fill="#00A650" fill-opacity="0.5"></path>
+                    {% endif %}
+                    {% if nivel_color=='2' %}
+                    <path id="1" fill-rule="evenodd" clip-rule="evenodd" d="M0
+                          1H55V9H0V1Z" fill="#F23D4F"
+                      fill-opacity="0.2"></path>
+                    <path id="2" fill-rule="evenodd" clip-rule="evenodd" d="M60
+                          1H115V9H60V1Z"
+                      fill="#FFB657"></path>
+                    <path id="3" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M120
+                          0H175V10H120V0Z"
+                      fill="#FEF211" fill-opacity="0.5"></path>
+                    <path id="4" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M180
+                          1H235V9H180V1Z"
+                      fill="#AEEF1B" fill-opacity="0.5"></path>
+                    <path id="5" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M240
+                          1H295V9H240V1Z"
+                      fill="#00A650" fill-opacity="0.5"></path>
+                    {% endif %}
+                    {% if nivel_color=='3' %}
+                    <path id="1" fill-rule="evenodd" clip-rule="evenodd" d="M0
+                          1H55V9H0V1Z" fill="#F23D4F"
+                      fill-opacity="0.2"></path>
+                    <path id="2" fill-rule="evenodd" clip-rule="evenodd" d="M60
+                          1H115V9H60V1Z"
+                      fill="#FFB657" fill-opacity="0.5"></path>
+                    <path id="3" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M120
+                          0H175V10H120V0Z"
+                      fill="#FEF211"></path>
+                    <path id="4" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M180
+                          1H235V9H180V1Z"
+                      fill="#AEEF1B" fill-opacity="0.5"></path>
+                    <path id="5" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M240
+                          1H295V9H240V1Z"
+                      fill="#00A650" fill-opacity="0.5"></path>
+                    {% endif %}
+                    {% if nivel_color=='4' %}
+                    <path id="1" fill-rule="evenodd" clip-rule="evenodd" d="M0
+                          1H55V9H0V1Z" fill="#F23D4F"
+                      fill-opacity="0.2"></path>
+                    <path id="2" fill-rule="evenodd" clip-rule="evenodd" d="M60
+                          1H115V9H60V1Z"
+                      fill="#FFB657" fill-opacity="0.5"></path>
+                    <path id="3" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M120
+                          0H175V10H120V0Z"
+                      fill="#FEF211" fill-opacity="0.5"></path>
+                    <path id="4" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M180
+                          1H235V9H180V1Z"
+                      fill="#AEEF1B"></path>
+                    <path id="5" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M240
+                          1H295V9H240V1Z"
+                      fill="#00A650" fill-opacity="0.5"></path>
+                    {% endif %}
+                    {% if nivel_color=='5' %}
+                    <path id="1" fill-rule="evenodd" clip-rule="evenodd" d="M0
+                          1H55V9H0V1Z" fill="#F23D4F"
+                      fill-opacity="0.2"></path>
+                    <path id="2" fill-rule="evenodd" clip-rule="evenodd" d="M60
+                          1H115V9H60V1Z"
+                      fill="#FFB657" fill-opacity="0.5"></path>
+                    <path id="3" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M120
+                          0H175V10H120V0Z"
+                      fill="#FEF211" fill-opacity="0.5"></path>
+                    <path id="4" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M180
+                          1H235V9H180V1Z"
+                      fill="#AEEF1B" fill-opacity="0.5"></path>
+                    <path id="5" fill-rule="evenodd" clip-rule="evenodd"
+                      d="M240
+                          1H295V9H240V1Z"
+                      fill="#00A650"></path>
+                    {% endif %}
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="height: 10px;"> </div>
+          <p class="card-text"> <b>{{ventasc}}</b> ventas en <b>{{ ventasp }}</b>
+            días</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6">
+      <div class="card shadow mb-3 text-bg-light mb-3">
+        <div class="card-body">
+          <h5 class="card-title" id="cardt">Transacciones</h5>
+          <p class="card-text">
+            <div class="row align-items-start">
+              <div class="col">
+                <b> Ventas Totales: </b> {{ ventastotal }}
+              </div>
+              <div class="col">
+                <b>Completadas: </b>{{ventas}}
+              </div>
+              <div class="col">
+                <b>Canceladas: </b>{{ canceldas }}
+              </div>
+            </div>
+          </p>
+          <h5 class="card-title" id="cardt">Opiniones de tus compradores:</h5>
+          <p class="card-text">
+            <div class="row align-items-start">
+              <div class="col">
+                <b> positivas: </b> {{ positivas }} %
+              </div>
+              <div class="col">
+                <b> Negativas: </b>{{ negativas }} %
+              </div>
+              <div class="col">
+                <b> Neutrales: </b>{{ neutrales }} %
+              </div>
+            </div>
+          </p>
+          <div style="height: 10px;"> </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row text-center">
+    <div class="col-sm-4">
+      <div class="card shadow mb-3 text-bg-light mb-3">
+        <div class="card-body">
+          <h5 class="card-title" id="cardt">Reaclamos</h5>
+          <p class="card-text">
+            <div class="row ">
+              <div class="col">
+                <b> periodo </b>
+              </div>
+              <div class="col">
+                <b> porcentaje </b>
+              </div>
+              <div class="col">
+                <b> cantidad </b>
+              </div>
+            </div>
+          </p>
+          <p class="card-text">
+            <div class="row ">
+              <div class="col">
+                {{ reclamosp }} días
+              </div>
+              <div class="col">
+                {{ "{:.2f}".format(reclamosr) }} %
+              </div>
+              <div class="col">
+                {{ reclamosv }}
+              </div>
+            </div>
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-4">
+      <div class="card shadow mb-3 text-bg-light mb-3">
+        <div class="card-body">
+          <h5 class="card-title" id="cardt">Atrasos</h5>
+          <p class="card-text">
+            <div class="row t">
+              <div class="col">
+                <b> periodo </b>
+              </div>
+              <div class="col">
+                <b> porcentaje </b>
+              </div>
+              <div class="col">
+                <b> cantidad </b>
+              </div>
+            </div>
+          </p>
+          <p class="card-text">
+            <div class="row ">
+              <div class="col">
+                {{ atrasop }} días
+              </div>
+              <div class="col">
+                {{ "{:.2f}".format(atrasor) }} %
+              </div>
+              <div class="col">
+                {{ atrasov }}
+              </div>
+            </div>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-4">
+      <div class="card shadow mb-3 text-bg-light mb-3">
+        <div class="card-body">
+          <h5 class="card-title" id="cardt">Cancelaciones</h5>
+          <p class="card-text">
+            <div class="row ">
+              <div class="col">
+                <b> periodo </b>
+              </div>
+              <div class="col">
+                <b> porcentaje </b>
+              </div>
+              <div class="col">
+                <b> cantidad </b>
+              </div>
+            </div>
+          </p>
+          <p class="card-text">
+            <div class="row ">
+              <div class="col">
+                {{ cancelp }} días
+              </div>
+              <div class="col">
+                {{ cancelr }} %
+              </div>
+              <div class="col">
+                {{ cancelv }}
+              </div>
+            </div>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row text-center" id="area">
+    <div class="col">
+      <h5> {{ visitas }} Visitas a sus publicaciones en los últimos 30 días
+      </h5>
+    </div>
+  </div>
+</div>
+{% endblock %}

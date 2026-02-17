@@ -1,0 +1,507 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+<div class="row text-center align-items-center" id="area">
+  <div class="col-6"> <h2 id="cardt2">Último Año</h2> </div>
+  <div class="col-4">
+    <div class="dropdown">
+      <a class="btn btn-primary dropdown-toggle btn-sm" href="#" role="button"
+        data-bs-toggle="dropdown" aria-expanded="false">
+        Graficos Ventas
+      </a>
+      {% if texto_menu == "últimos 7 Días"%}
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item disabled" href="/grafico">Últimos 7 Días</a></li>
+        <li><a class="dropdown-item" href="/graficos_30_dias">Últimos 30 Días</a></li>
+        <li><a class="dropdown-item" href="/graficos_año">Último Año</a></li>
+        <li><a class="dropdown-item" href="/distribucion_por_provincia">Distr x
+            Prov</a></li>
+      </ul>
+      {% endif %}
+      {% if texto_menu == "últimos 30 Días"%}
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="/grafico">Últimos 7 Días</a></li>
+        <li><a class="dropdown-item disabled" href="/graficos_30_dias">Últimos
+            30 Días</a></li>
+        <li><a class="dropdown-item" href="/graficos_año">Último Año</a></li>
+        <li><a class="dropdown-item" href="/distribucion_por_provincia">Distr x
+            Prov</a></li>
+      </ul>
+      {% endif %}
+      {% if texto_menu == "último Año"%}
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="/grafico">Últimos 7 Días</a></li>
+        <li><a class="dropdown-item" href="/graficos_30_dias">Últimos 30 Días</a></li>
+        <li><a class="dropdown-item disabled" href="/graficos_año">Último Año</a></li>
+        <li><a class="dropdown-item" href="/distribucion_por_provincia">Distr x
+            Prov</a></li>
+      </ul>
+      {% endif %}
+      {% if texto_menu == "por provincia"%}
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="/grafico">Últimos 7 Días</a></li>
+        <li><a class="dropdown-item" href="/graficos_30_dias">Últimos 30 Días</a></li>
+        <li><a class="dropdown-item" href="/graficos_año">Último Año</a></li>
+        <li><a class="dropdown-item disabled" href="/distribucion_por_provincia">Distr
+            x Prov</a></li>
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-2">
+    <button class="btn btn-primary btn-sm" onclick="descargarimagen()">Exportar
+      a Imagen</button>
+  </div>
+</div>
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body"
+  style="height: 85%; overflow: auto;">
+  <div class="row">
+    <div class="col-3">
+      <div class="card shadow h-100">
+        <p class="text-center">Cantidad de Ventas</p>
+        <div class="card-body">
+          <div class="row text-center" style="align-content: center;">
+            <div class="col-12">
+              <canvas class="card-grafico" id="mychart1"></canvas>
+            </div>
+          </div>
+          <div style="height: 5px;"> </div>
+          <div class="row text-center" id="area-grafico">
+            <div class="col-sm-12">
+              <p> {{cantidad_siete}} Ventas </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="card shadow h-100">
+        <p class="text-center" style="font-size: 5;">Ventas por Fechas</p>
+        <div class="card-body">
+          <div class="row text-center" style="align-content: center;">
+            <div class="col-12">
+              <canvas class="card-grafico" id="mychart2"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-3">
+      <div class="card shadow h-100">
+        <p class="text-center" style="font-size: 5;">Importe Total</p>
+        <div class="card-body">
+          <div class="row text-center" style="align-content: center;">
+            <div class="col-12">
+              <canvas class="card-grafico" id="mychart3"></canvas>
+            </div>
+          </div>
+          <div style="height: 5px;"> </div>
+          <div class="row text-center" id="area-grafico">
+            <div class="col-sm-12">
+              <p> {{"${:,.2f}".format(importe_siete)}} </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height: 10px;"> </div>
+
+  <div class="row">
+    <div class="col-3">
+      <div class="card shadow h-100">
+        <p class="text-center" style="font-size: 5;">Productos mas Vendidos</p>
+        <div class="card-body">
+          <div class="row text-center" style="align-content: center;">
+            <div class="col-12">
+              <canvas class="card-grafico" id="mychart4"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="card shadow h-100">
+        <p class="text-center" style="font-size: 5;">Categorias más Vendidas</p>
+        <div class="card-body">
+          <div class="row text-center" style="align-content: center;">
+            <div class="col-12">
+              <canvas class="card-grafico" id="mychart5"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-3">
+      <div class="card shadow h-100">
+        <p class="text-center" style="font-size: 5;">Provincias con más Ventas</p>
+        <div class="card-body">
+          <div class="row text-center" style="align-content: center;">
+            <div class="col-12">
+              <canvas class="card-grafico" id="mychart6"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="height: 30px;"> </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script src="{{url_for('static', filename='gauge.min.js')}}"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+
+<script type='text/javascript'>
+const siete_fecha = {{ siete_fecha | safe }};
+const siete_precio = {{ siete_precio | safe }};
+const cantidad_siete = {{ cantidad_siete | safe }};
+const importe7 = {{ importe_siete | safe }};
+const siete_prod = {{ siete_prod | safe }};
+const siete_prec = {{ siete_prec | safe }};
+var cants = siete_fecha.length;
+var siete_cat = {{ siete_cat | safe }};
+var siete_pre = {{ siete_pre | safe }};
+var pprov = {{ pprov | safe }};
+var pprecio = {{ pprecio | safe }};
+var pcant = pprov.length;
+
+function partes_iguales(x) {
+  var valores = [];
+  var parte = Math.ceil(x / 6); // Redondea hacia arriba para asegurar que el último valor sea igual o menor que x
+
+  for (var i = 1; i <= 6; i++) {
+    var valor = Math.min(x, parte * i);
+    valores.push(valor);
+  }
+
+  return valores;
+}
+
+resultado = partes_iguales(cantidad_siete*(Math.floor((Math.random() * (5 - 2 + 1)) + 2)));
+var valor0 = resultado[0];
+var valor1 = resultado[1];
+var valor2 = resultado[2];
+var valor3 = resultado[3];
+var valor4 = resultado[4];
+var valor5 = resultado[5];
+
+importe77= Math.round(importe7 / 1000) * 1000;
+resultado1 = partes_iguales(importe77*(Math.floor((Math.random() * (5 - 2 + 1)) + 2)));
+var valor10 = resultado1[0];
+var valor11 = resultado1[1];
+var valor12 = resultado1[2];
+var valor13 = resultado1[3];
+var valor14 = resultado1[4];
+var valor15 = resultado1[5];
+
+function Colores(cantidad) {
+        var colores = [];
+        for (var i = 0; i < cantidad; i++) {
+            var r = Math.floor(Math.random() * 256);
+            var g = Math.floor(Math.random() * 256);
+            var b = Math.floor(Math.random() * 256);
+            colores.push("rgba(" + r + "," + g + "," + b + ",0.8)");
+        }
+        return colores;
+    }
+
+    // mychart1 ********************************
+    var opts = {
+    angle: 0, // The span of the gauge arc
+    lineWidth: 0.29, // The line thickness
+    radiusScale: 1, // Relative radius
+    pointer: {
+      length: 0.6, // // Relative to gauge radius
+      strokeWidth: 0.035, // The thickness
+      color: '#000000' // Fill color
+    },
+    staticLabels: {
+    font: "10px sans-serif",  // Specifies font
+    labels: [0 , valor0, valor1, valor2, valor3, valor4, valor5],  // Print labels at these values
+    color: "#000000",  // Optional: Label text color
+    fractionDigits: 0  // Optional: Numerical precision. 0=round off.
+    },
+    staticZones: [
+   {strokeStyle: "#F03E3E", min: 0, max: valor0}, // Red from 100 to 130
+   {strokeStyle: "#FFDD00", min: valor0, max: valor1}, // Yellow
+   {strokeStyle: "#35932D", min: valor1, max: valor2}, // Green
+   {strokeStyle: "#FFDD00", min: valor2, max: valor3}, // Yellow
+   {strokeStyle: "#F03E3E", min: valor3, max: valor4}, // Red
+   {strokeStyle: "#30c32D", min: valor4, max: valor5}, // Green
+],
+    limitMax: false,     // If false, max value increases automatically if value > maxValue
+    limitMin: false,     // If true, the min value of the gauge will be fixed
+    colorStart: '#CF0C0C',   // Colors
+    colorStop: '#0C0391',    // just experiment with them
+    strokeColor: '#3DCBE0',  // to see which ones work best for you
+    generateGradient: true,
+    highDpiSupport: true,     // High resolution support
+    };
+
+    var target = document.getElementById('mychart1'); // your canvas element
+    var gauge = new Gauge(target).setOptions(opts); // create sexy gauge!
+    gauge.maxValue = valor5; // set max gauge value
+    gauge.setMinValue(0);  // Prefer setter over gauge.minValue = 0
+    gauge.animationSpeed = 47; // set animation speed (32 is default value)
+    gauge.set(cantidad_siete); // set actual value
+
+
+    // mychart2 ********************************
+    var ctx2 = document.getElementById('mychart2').getContext('2d');
+    var mychart2 =  new Chart(ctx2, { 
+        type :  'bar' , 
+        data : { 
+            labels : siete_fecha, 
+            datasets : [{ 
+                label :  'Importe $' , 
+                data : siete_precio,
+                backgroundColor: Colores(cants),
+                //borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1,
+            }, ] 
+        }, 
+      
+        options : { 
+            intersect: false,
+            tooltipShadow: false,
+            plugins: {
+        legend: {
+          display: false // Oculta las leyendas
+        }
+      },
+            scales : { 
+                yAxes : [{
+                    ticks : { 
+                        beginAtZero :  true,
+                        fontColor: "blue" // Cambiar color de labels
+                    } 
+                }],
+                xAxes : [{
+                    ticks : { 
+                        beginAtZero :  true,
+                        fontColor: "blue" // Cambiar color de labels
+                    } 
+                }]  
+            },
+        } 
+    });
+
+ // mychart3 ********************************
+ var opts = {
+    angle: 0, // The span of the gauge arc
+    lineWidth: 0.29, // The line thickness
+    radiusScale: 1, // Relative radius
+    pointer: {
+      length: 0.6, // // Relative to gauge radius
+      strokeWidth: 0.035, // The thickness
+      color: '#000000' // Fill color
+    },
+    staticLabels: {
+    font: "10px sans-serif",  // Specifies font
+    labels: [0 , valor10, valor11, valor12, valor13, valor14, valor15],  // Print labels at these values
+    color: "#000000",  // Optional: Label text color
+    fractionDigits: 0  // Optional: Numerical precision. 0=round off.
+    },
+    staticZones: [
+   {strokeStyle: "#D6EAF8 ", min: 0, max: valor10}, // Red from 100 to 130
+   {strokeStyle: "#85C1E9", min: valor10, max: valor11}, // Yellow
+   {strokeStyle: "#5DADE2", min: valor11, max: valor12}, // Green
+   {strokeStyle: "#2E86C1", min: valor12, max: valor13}, // Yellow
+   {strokeStyle: "#2874A6", min: valor13, max: valor14}, // Red
+   {strokeStyle: "#21618C", min: valor14, max: valor15}, // Green
+],
+    limitMax: false,     // If false, max value increases automatically if value > maxValue
+    limitMin: false,     // If true, the min value of the gauge will be fixed
+    colorStart: '#CF0C0C',   // Colors
+    colorStop: '#0C0391',    // just experiment with them
+    strokeColor: '#3DCBE0',  // to see which ones work best for you
+    generateGradient: true,
+    highDpiSupport: true,     // High resolution support
+    };
+
+    var target = document.getElementById('mychart3'); // your canvas element
+    var gauge = new Gauge(target).setOptions(opts); // create sexy gauge!
+    gauge.maxValue = valor15; // set max gauge value
+    gauge.setMinValue(0);  // Prefer setter over gauge.minValue = 0
+    gauge.animationSpeed = 47; // set animation speed (32 is default value)
+    gauge.set(importe7); // set actual value
+
+
+// mychart4 ********************************
+// Obtener una referencia al elemento canvas del DOM
+const $grafica = document.getElementById("mychart4");
+// Las etiquetas son las porciones de la gráfica
+const etiquetas = siete_prod
+// Podemos tener varios conjuntos de datos. Comencemos con uno
+const datosVentas2020 = {
+    label: "Cantidad",
+    data: siete_prec, // La data es un arreglo que debe tener la misma cantidad de valores que la cantidad de etiquetas
+    // Ahora debería haber tantos background colors como datos, es decir, para este ejemplo, 4
+    backgroundColor: [
+        'rgba(163,221,203,1)',
+        'rgba(232,233,161,1)',
+        'rgba(230,181,102,1)',
+        'rgba(229,112,126,1)',
+    ],// Color de fondo
+};
+new Chart($grafica, {
+    type: 'pie',// Tipo de gráfica
+    data: {
+        labels: etiquetas,
+        datasets: [
+            datosVentas2020,
+            // Aquí más datos...
+        ]
+    },
+    options: {
+      plugins: {
+        legend: {
+          display: false // Oculta las leyendas
+        }
+      }
+    }
+});
+
+ // mychart5 ********************************
+ const ctx5 = document.getElementById('mychart5').getContext('2d');
+    const myChart5 = new Chart(ctx5, {
+    type: 'bar',
+    data: {
+        labels: siete_cat,
+        datasets: [{
+            label: 'Importe $',
+            data: siete_pre,
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.5)',
+                'rgba(54, 162, 235, 0.5)',
+               
+            ],
+            
+        }]
+    },
+    options: {
+      plugins: {
+        legend: {
+          display: false // Oculta las leyendas
+        }
+      },
+        scales: {
+            y: {
+                beginAtZero: true
+            },
+
+            x: {
+            display: false // Oculta las etiquetas del eje X
+            }
+        }
+    }
+});
+
+// mychart6 ********************************
+const ctx6 = document.getElementById('mychart6').getContext('2d');
+    const myChart6 = new Chart(ctx6, {
+    type: 'pie',
+    data: {
+        labels: pprov,
+        datasets: [{
+            label: '$',
+            data: pprecio,
+            backgroundColor: Colores(pcant),
+            borderWidth: 1
+        }]
+    },
+    options: {
+      plugins: {
+        legend: {
+          display: false // Oculta las leyendas
+        }
+      }
+    }
+});
+
+
+function descargarimagen() {
+            var zip = new JSZip();
+
+            // Guardar el primer gráfico
+            var div1 = document.getElementById('mychart1');
+            var canvas1 = document.createElement('canvas');
+            canvas1.width = div1.offsetWidth;
+            canvas1.height = div1.offsetHeight;
+            var context1 = canvas1.getContext('2d');
+            context1.drawImage(div1, 0, 0);
+            var imageDataURI1 = canvas1.toDataURL();
+            zip.file('grafico1.png', imageDataURI1.substr(imageDataURI1.indexOf(',') + 1), { base64: true });
+
+            // Guardar el segundo gráfico
+            var div2 = document.getElementById('mychart2');
+            var canvas2 = document.createElement('canvas');
+            canvas2.width = div2.offsetWidth;
+            canvas2.height = div2.offsetHeight;
+            var context2 = canvas2.getContext('2d');
+            context2.drawImage(div2, 0, 0);
+            var imageDataURI2 = canvas2.toDataURL();
+            zip.file('grafico2.png', imageDataURI2.substr(imageDataURI2.indexOf(',') + 1), { base64: true });
+
+            // Guardar el segundo gráfico
+            var div2 = document.getElementById('mychart3');
+            var canvas2 = document.createElement('canvas');
+            canvas2.width = div2.offsetWidth;
+            canvas2.height = div2.offsetHeight;
+            var context2 = canvas2.getContext('2d');
+            context2.drawImage(div2, 0, 0);
+            var imageDataURI2 = canvas2.toDataURL();
+            zip.file('grafico3.png', imageDataURI2.substr(imageDataURI2.indexOf(',') + 1), { base64: true });
+
+            // Guardar el segundo gráfico
+            var div2 = document.getElementById('mychart4');
+            var canvas2 = document.createElement('canvas');
+            canvas2.width = div2.offsetWidth;
+            canvas2.height = div2.offsetHeight;
+            var context2 = canvas2.getContext('2d');
+            context2.drawImage(div2, 0, 0);
+            var imageDataURI2 = canvas2.toDataURL();
+            zip.file('grafico4.png', imageDataURI2.substr(imageDataURI2.indexOf(',') + 1), { base64: true });
+
+            // Guardar el segundo gráfico
+            var div2 = document.getElementById('mychart5');
+            var canvas2 = document.createElement('canvas');
+            canvas2.width = div2.offsetWidth;
+            canvas2.height = div2.offsetHeight;
+            var context2 = canvas2.getContext('2d');
+            context2.drawImage(div2, 0, 0);
+            var imageDataURI2 = canvas2.toDataURL();
+            zip.file('grafico5.png', imageDataURI2.substr(imageDataURI2.indexOf(',') + 1), { base64: true });
+
+            // Guardar el segundo gráfico
+            var div2 = document.getElementById('mychart6');
+            var canvas2 = document.createElement('canvas');
+            canvas2.width = div2.offsetWidth;
+            canvas2.height = div2.offsetHeight;
+            var context2 = canvas2.getContext('2d');
+            context2.drawImage(div2, 0, 0);
+            var imageDataURI2 = canvas2.toDataURL();
+            zip.file('grafico6.png', imageDataURI2.substr(imageDataURI2.indexOf(',') + 1), { base64: true });
+
+            // Generar y descargar el archivo ZIP
+            zip.generateAsync({ type: 'blob' })
+                .then(function(content) {
+                    var link = document.createElement('a');
+                    link.href = URL.createObjectURL(content);
+                    link.download = 'graficos ultimo año.zip';
+                    link.click();
+                });
+        }
+
+</script>
+
+{% endblock javascripts %}

@@ -1,0 +1,27 @@
+mercado pago
+
+User id:10284537
+numero de Aplicacion: 8577508899565354
+
+public key: TEST-e85d8a85-018e-47a9-80fe-1a19a32ce5bb
+Acces token: TEST-8577508899565354-042209-78598c9dac96691b4493ac747a8aa671-10284537
+
+cuenta prueba: Ingenio prueba
+usuario: TESTUSER901983637
+contraseña: lgYA1OctRL
+
+tarjeta visa
+numero: 4509 9535 6623 3704
+codigo de sguridad: 123
+fecha caducidad: 11/25
+dni: 12345678
+
+credenciales de produccion
+
+public key:   APP_USR-050f9d1c-5c89-4e47-95b6-1f4bef40a760
+
+Accses token:  APP_USR-8577508899565354-042209-0805181756a02f43c74c22cd1bc0a5ec-10284537
+
+client id:  8577508899565354
+
+Client secret: Swe4tIJXac8rsnJNE1Y8hTpc6y79Y936

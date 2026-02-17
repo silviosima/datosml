@@ -1,0 +1,51 @@
+{% extends "dashboard.html" %}
+
+{% block content %}
+
+<div class="row  text-center" id="area">
+    <div class="col"> <h2 id="cardt"> Baja en Datos </h2> </div>
+</div>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="alert text-center">
+    <span class="closebtn"
+        onclick="this.parentElement.style.display='none';">&times;</span>
+    {% for message in messages %}
+    {{ message }}
+    {% endfor %}
+</div>
+<div style="height: 5px;"> </div>
+{% endif %}
+{% endwith %}
+
+<div class="container-xxl mt-3 shadow-lg p-3 mb-3 bg-body"
+    style="height: 85%; overflow: auto;">
+    <div class="card shadow mb-3 text-bg-light mb-3">
+        <div class="row justify-content-around">
+            <div class="col-2"></div>
+            <div class="col-10">
+                <div class="card-body">
+                    <h2 class="card-title">Has sido dado de Baja de Datos</h2> <br>
+                    <h4 class="card-text">Sus datos en la Aplicacion seran dados de baja de nuestras bases de datos</h4>
+                    <h4 class="card-text">en el trascurso de los últimos 7 días habiles</h4> <br>
+                    <h6 class="card-text">Gracias por haber utilizado nuestros servivios hasta el momento</h6>
+                    <h6 class="card-text">esperamos tenerlo de vuelta pronto</h6> <br>
+                    <h6 class="card-text">Un Saludo del equipo de Datos</h6>
+                </div>
+            </div>
+            <div class="col-2"></div>
+        </div>
+    </div>
+    
+    <div style="height: 20px;"> </div>
+    <div class="row text-center justify-content-around align-items-center">
+        <div class="col-5"></div>
+        <div class="col-2 align-self-center">
+            <a class="a-link" href="https://silviomacc.pythonanywhere.com/">Salir</a>
+        </div>
+        <div class="col-5"></div>
+    </div>
+    
+</div>
+{% endblock %}

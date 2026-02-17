@@ -1,0 +1,48 @@
+de pagos:
+{
+ "id": 12345,
+ "live_mode": true,
+ "type": "payment",
+ "date_created": "2015-03-25T10:04:58.396-04:00",
+ "user_id": 44444,
+ "api_version": "v1",
+ "action": "payment.created",
+ "data": {
+     "id": "999999999"
+ }
+}
+
+
+Esto indica que el pago 999999999 fue creado para el usuario 44444 en modo de producción con API versión V1 y que este evento ocurrió en la fecha 2016-03-25T10: 04: 58.396-04: 00.
+
+Atributo	    Descripción
+id	            ID de la notificación
+live_mode	    Indica si la URL ingresada es válida.
+type	        Tipo de notificacion recebida (payments, mp-connect, subscription etc)
+date_created	Fecha de creación del recurso (payments, mp-connect, subscription etc)
+user_id	        UserID del vendedor
+api_version	    Indica si es una notificación duplicada o no
+action	        Tipo de notificación recibida, indicando si es la actualización de un recurso o bien la creación de un nuevo
+data - id	    ID del payment o merchant_order
+topic       	Tipo de notificación recibida
+
+de Ventas:
+Topics disponibles
+orders_v2: recibirás notificaciones desde la creación y cambios realizados en alguna de tus ventas confirmadas (recomendable).
+
+{
+ "_id":"f9f08571-1f65-4c46-9e0a-c0f43faas1557e",  
+ "resource":"/orders/2195160686",
+  "user_id": 468424240,
+  "topic":"orders_v2",
+  "application_id": 5503910054141466,
+  "attempts":1,
+  "sent":"2019-10-30T16:19:20.129Z",
+  "received":"2019-10-30T16:19:20.106Z"
+}
+
+
+al hacer login leer la scv a pandas y buscar notificaciones de ventas para ese user_id
+si existe, eliminarlo y saltar a bienvenido..................
+
+Notificaciones de Pagos solo se usa en la app principal para verificar los pagos de cada cliente

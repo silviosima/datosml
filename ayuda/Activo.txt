@@ -1,0 +1,29 @@
+# Funcion Activo
+def activo():
+    if Usuario.us_modo == 0:
+        # si es gratuita se verifica la fecha
+        fecha_actual = date.today()
+        fech = parser.parse(str(Usuario.us_fec))
+        diferencia = fecha_actual - fech.date()
+        if diferencia.days > 15:
+            mensaje = "Pasado"
+        else:
+            mensaje = "Prueba Gratuita  día " + \
+                str(diferencia.days)+" de 15 días"
+    if Usuario.us_modo == 1:
+        # si es de pago
+        mensaje = "Activo"
+
+    if Usuario.us_modo == 2:
+        # si es de pago y esta atrasado en el pago
+        mensaje = "Atrasado"
+
+    if Usuario.us_modo == 3:
+        # dado de baja
+        mensaje = "Sin Datos"
+        
+    if Usuario.us_modo == 4:
+        # dado de baja
+        mensaje = "Baja"  
+         
+    return(mensaje)
